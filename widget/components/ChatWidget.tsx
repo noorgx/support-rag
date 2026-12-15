@@ -8,6 +8,19 @@ type Msg = { role: "you" | "bot"; text: string; reply?: Reply };
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
+// Models write **bold** for UI names and `code` for commands; show them as such, never as raw marks. No HTML is injected.
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g).map((t, i) =>
+        /^\*\*[^*\n]+\*\*$/.test(t) ? <strong key={i}>{t.slice(2, -2)}</strong>
+        : /^`[^`\n]+`$/.test(t) ? <code key={i} className="rounded bg-zinc-200 px-1 font-mono text-[12px]">{t.slice(1, -1)}</code>
+        : t,
+      )}
+    </>
+  );
+}
+
 function Body({ m }: { m: Msg }) {
   const parts = m.text.split(/(\[\d+\])/g);
   const byN = new Map((m.reply?.citations || []).map((c) => [c.n, c]));
@@ -16,7 +29,7 @@ function Body({ m }: { m: Msg }) {
       {parts.map((p, i) => {
         const n = /^\[(\d+)\]$/.exec(p)?.[1];
         const c = n ? byN.get(Number(n)) : undefined;
-        return c ? <a key={i} href={c.url} target="_blank" rel="noreferrer" className="mx-0.5 rounded bg-blue-50 px-1 text-xs font-medium text-blue-700 hover:underline">{n}</a> : <span key={i}>{p}</span>;
+        return c ? <a key={i} href={c.url} target="_blank" rel="noreferrer" className="mx-0.5 rounded bg-blue-50 px-1 text-xs font-medium text-blue-700 hover:underline">{n}</a> : <span key={i}><Inline text={p} /></span>;
       })}
     </span>
   );
