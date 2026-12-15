@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch the help pages (GitLab docs, CC BY-SA 4.0)
+        run: sh scripts/fetch_docs.sh
       - run: docker compose up -d --build --wait --wait-timeout 600 db fake-platforms api
       - name: Ingest the 76 help pages
         run: docker compose exec -T api python -m app.ingest /data/docs
