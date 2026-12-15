@@ -1,0 +1,8 @@
+data/raw/
+data/docs/
+eval/ci-results.json
+__pycache__/
+.pytest_cache/
+widget/node_modules/
+widget/.next/
+widget/next-env.d.ts
