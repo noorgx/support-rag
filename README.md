@@ -26,6 +26,15 @@ Help center used: 75 GitLab documentation pages (CC BY-SA 4.0), 1,071 chunks.
 | Search latency | ~19 ms |
 | Ingest, 75 pages | 65 s; re-runs touch only changed pages |
 
+## Screenshots
+Widget on the local stack: qwen3.5:4b + qwen3-embedding:0.6b in Ollama, 75 pages, 1,071 chunks.
+
+| English: cited answer | Spanish: answered in Spanish | Off-topic: handed to a person |
+|---|---|---|
+| ![English](docs/screenshots/01-answer-english.png) | ![Spanish](docs/screenshots/02-answer-spanish.png) | ![Off-topic](docs/screenshots/03-off-topic-handoff.png) |
+
+Each answer shows its sources, the score it passed (0.89 and 0.75 here) and the time (about 2 s warm).
+
 ## How it works
 - **Search:** Postgres 17 + pgvector. Keyword (any-word FTS) and vector (HNSW) top 30 each, fused with reciprocal rank fusion, top 5 to the writer.
 - **Writer:** one local model, qwen3.5:4b (3.3 GB), told to answer only from numbered sources, cite each sentence [n], reply in the customer's language, or say NO_ANSWER. Claude and OpenAI adapters switch on with a key.
