@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from psycopg.types.json import Jsonb
 
 from . import handoff, llm, retrieval
-from .checks import score
+from .checks import merge_citations, score
 from .config import settings
 from .db import conn
 from .lang import detect
@@ -95,10 +95,11 @@ def handle(question: str, channel: str = "web", external_id: str | None = None, 
                             grounded=sc.grounded, provider=draft.provider)
         cites = [{"n": n, "title": hits[n - 1].title, "heading": hits[n - 1].heading, "url": hits[n - 1].url, "doc": hits[n - 1].doc_id}
                  for n in sc.cited]
+        text, cites = merge_citations(draft.text, cites)
         ms = int((time.perf_counter() - t0) * 1000)
-        _save(cid, "assistant", draft.text, citations=cites, score=sc.total, relevance=sc.relevance, grounded=sc.grounded,
+        _save(cid, "assistant", text, citations=cites, score=sc.total, relevance=sc.relevance, grounded=sc.grounded,
               provider=draft.provider, latency_ms=ms, decision="answered")
-        return Reply(cid, draft.text, "answered", lang, cites, sc.total, sc.relevance, sc.grounded, None, ms, draft.provider)
+        return Reply(cid, text, "answered", lang, cites, sc.total, sc.relevance, sc.grounded, None, ms, draft.provider)
 
 
 def as_dict(r: Reply) -> dict:

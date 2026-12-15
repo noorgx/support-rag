@@ -77,3 +77,20 @@ def test_score_needs_valid_citations(monkeypatch):
 def test_extractive_writer_cites_sources():
     d = llm.write("how do I revoke a token", ["Tokens > Revoke\nSelect Revoke next to the token. It stops working."], "en", "extractive")
     assert "[1]" in d.text and d.provider == "extractive"
+
+
+def test_citations_to_the_same_section_are_merged_and_renumbered():
+    cites = [
+        {"n": 1, "title": "SSH", "heading": "Add an SSH key", "url": "u/ssh/#add", "doc": "ssh.md"},
+        {"n": 2, "title": "SSH", "heading": "Add an SSH key", "url": "u/ssh/#add", "doc": "ssh.md"},
+        {"n": 4, "title": "Tokens", "heading": "Create a token", "url": "u/tokens/#create", "doc": "tokens.md"},
+    ]
+    text, merged = checks.merge_citations("Copy the key [1]. Open SSH keys [2]. Or use a token [4].", cites)
+    assert text == "Copy the key [1]. Open SSH keys [1]. Or use a token [2]."
+    assert [(c["n"], c["heading"]) for c in merged] == [(1, "Add an SSH key"), (2, "Create a token")]
+
+
+def test_merge_keeps_distinct_sections():
+    cites = [{"n": 1, "title": "A", "heading": "One", "url": "u/a/", "doc": "a"}, {"n": 2, "title": "A", "heading": "Two", "url": "u/a/", "doc": "a"}]
+    text, merged = checks.merge_citations("x [2] y [1]", cites)
+    assert text == "x [2] y [1]" and [c["n"] for c in merged] == [1, 2]

@@ -43,3 +43,18 @@ def score(answer: str, sources: list[str], relevance: float) -> Score:
     g = grounded(answer, sources, [n for n in cited if 1 <= n <= len(sources)])
     total = 0.4 * relevance + 0.4 * g + (0.2 if ok else 0.0)
     return Score(round(relevance, 3), ok, cited, round(g, 3), round(total, 3))
+
+
+def merge_citations(text: str, cites: list[dict]) -> tuple[str, list[dict]]:
+    """Chunks of one section cited separately become one source. Numbers follow first use and the text is rewritten to match."""
+    new_n: dict[int, int] = {}
+    by_key: dict[tuple[str, str], int] = {}
+    merged: list[dict] = []
+    for c in sorted(cites, key=lambda c: c["n"]):
+        key = (c["url"], c["heading"])
+        if key not in by_key:
+            by_key[key] = len(merged) + 1
+            merged.append({**c, "n": by_key[key]})
+        new_n[c["n"]] = by_key[key]
+    text = re.sub(r"\[(\d+)\]", lambda m: f"[{new_n.get(int(m.group(1)), int(m.group(1)))}]", text)
+    return text, merged
