@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CPU-sized embedder for CI; the GPU box runs qwen3-embedding:0.6b + qwen3.5:4b in Ollama.
+  EMBED_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  EMBED_DIM: "384"
+  LLM_PROVIDER: extractive
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install $(python -c "import tomllib;d=tomllib.load(open('api/pyproject.toml','rb'))['project'];print(' '.join(d['dependencies']+d['optional-dependencies']['test']))")
+      - run: cd api && python -m pytest tests/test_unit.py -q
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the help pages (GitLab docs, CC BY-SA 4.0)
+        run: sh scripts/fetch_docs.sh
+      - run: docker compose up -d --build --wait --wait-timeout 600 db fake-platforms api
+      - name: Ingest the 76 help pages
+        run: docker compose exec -T api python -m app.ingest /data/docs
+      - name: End-to-end (web, handoff to Zendesk, Slack, WhatsApp)
+        run: docker compose exec -T -e E2E=1 -e API=http://localhost:8000 api python -m pytest tests/test_e2e.py -q
+      - name: Retrieval eval (64 in-scope questions, 6 languages)
+        run: |
+          docker compose exec -T api python eval/run_eval.py --out eval/ci-results.json
+      - uses: actions/upload-artifact@v4
+        with: {name: retrieval-eval-ci, path: eval/ci-results.json}
+      - if: failure()
+        run: docker compose logs --tail 80 api
+
+  widget:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: widget}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - run: npm install --no-audit --no-fund && npm run build
