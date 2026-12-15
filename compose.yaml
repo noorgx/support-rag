@@ -1,0 +1,59 @@
+name: support-rag
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    environment: {POSTGRES_USER: rag, POSTGRES_PASSWORD: rag-local-only, POSTGRES_DB: rag}
+    ports: ["55434:5432"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U rag"], interval: 3s, retries: 30}
+
+  fake-platforms:
+    image: python:3.12-slim
+    command: sh -c "pip install -q fastapi==0.168.1 uvicorn==0.57.0 && uvicorn fake_platforms:app --host 0.0.0.0 --port 8099"
+    working_dir: /m
+    volumes: ["./mock:/m:ro"]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8099/_calls')"], interval: 3s, retries: 60}
+
+  api:
+    build:
+      context: ./api
+      args: {BASE: "${API_BASE:-python:3.12-slim}", TORCH: "${API_TORCH:-cpu}"}
+    environment:
+      DATABASE_URL: postgresql://rag:rag-local-only@db:5432/rag
+      EMBED_MODEL: ${EMBED_MODEL:-ollama:qwen3-embedding:0.6b}
+      EMBED_DIM: ${EMBED_DIM:-1024}
+      RERANK_MODEL: ${RERANK_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      OLLAMA_URL: http://ollama:11434
+      DEVICE: cpu
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
+      MIN_RELEVANCE: ${MIN_RELEVANCE:-0.5}
+      MIN_SCORE: ${MIN_SCORE:-0.55}
+      ZENDESK_URL: http://fake-platforms:8099
+      SLACK_API_URL: http://fake-platforms:8099
+      WHATSAPP_API_URL: http://fake-platforms:8099
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-xoxb-local-only}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-local-only}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes: ["models:/models", "./data/docs:/data/docs:ro", "./eval:/srv/eval"]
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      fake-platforms: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"], interval: 5s, retries: 60}
+
+  ollama:
+    image: ollama/ollama:0.40.22
+    profiles: ["llm"]
+    volumes: ["ollama:/root/.ollama"]
+    environment: {CUDA_VISIBLE_DEVICES: "1"}
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
+
+  widget:
+    build: ./widget
+    profiles: ["web"]
+    environment: {NEXT_PUBLIC_API_URL: "http://localhost:8000"}
+    ports: ["3000:3000"]
+
+volumes: {models: {}, ollama: {}}
