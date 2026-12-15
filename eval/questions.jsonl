@@ -1,0 +1,72 @@
+{"q": "I lost my phone and can't get past the 2FA prompt, how do I get back in?", "doc": "user/profile/account/two_factor_authentication_troubleshooting.md", "lang": "en"}
+{"q": "How do I turn on two-factor auth for my account?", "doc": "user/profile/account/two_factor_authentication.md", "lang": "en"}
+{"q": "How can I create a token to use the API from a script?", "doc": "user/profile/personal_access_tokens.md", "lang": "en"}
+{"q": "How do I add an SSH key so I can push without typing my password?", "doc": "user/ssh.md", "lang": "en"}
+{"q": "Can I see which devices are logged into my account and sign one out?", "doc": "user/profile/active_sessions.md", "lang": "en"}
+{"q": "I'm getting too many emails from GitLab, how do I change what I get notified about?", "doc": "user/profile/notifications.md", "lang": "en"}
+{"q": "How do I switch to dark mode?", "doc": "user/profile/preferences.md", "lang": "en"}
+{"q": "How do I change my password?", "doc": "user/profile/user_passwords.md", "lang": "en"}
+{"q": "Can I save reply snippets I use often in comments?", "doc": "user/profile/comment_templates.md", "lang": "en"}
+{"q": "What is a service account and how do I make one for automation?", "doc": "user/profile/service_accounts.md", "lang": "en"}
+{"q": "Who gets my account if I die?", "doc": "user/profile/account/account_succession.md", "lang": "en"}
+{"q": "How do I delete my GitLab account?", "doc": "user/profile/account/delete_account.md", "lang": "en"}
+{"q": "What do the colored squares on my profile activity graph mean?", "doc": "user/profile/contributions_calendar.md", "lang": "en"}
+{"q": "How do I set up my first pipeline with a .gitlab-ci.yml file?", "doc": "ci/quick_start/_index.md", "lang": "en"}
+{"q": "How do I build a pipeline with multiple stages and child pipelines?", "doc": "ci/quick_start/tutorial.md", "lang": "en"}
+{"q": "How can I make an issue only visible to project members?", "doc": "user/project/issues/confidential_issues.md", "lang": "en"}
+{"q": "Can I import a bunch of issues from a spreadsheet?", "doc": "user/project/issues/csv_import.md", "lang": "en"}
+{"q": "How do I download all issues as a CSV?", "doc": "user/project/issues/csv_export.md", "lang": "en"}
+{"q": "How do I set a deadline on an issue?", "doc": "user/project/issues/due_dates.md", "lang": "en"}
+{"q": "Can more than one person be assigned to the same issue?", "doc": "user/project/issues/multiple_assignees_for_issues.md", "lang": "en"}
+{"q": "How do I mark that one issue blocks another?", "doc": "user/project/issues/related_issues.md", "lang": "en"}
+{"q": "How do I reference an issue from a commit message so they link?", "doc": "user/project/issues/crosslinking_issues.md", "lang": "en"}
+{"q": "How do I move or close an issue, or bulk edit several?", "doc": "user/project/issues/managing_issues.md", "lang": "en"}
+{"q": "How do I attach a Zoom call link to an issue?", "doc": "user/project/issues/associate_zoom_meeting.md", "lang": "en"}
+{"q": "How do I give someone access to my project as a developer?", "doc": "user/project/members/_index.md", "lang": "en"}
+{"q": "Can I share a project with a whole other group?", "doc": "user/project/members/sharing_projects_groups.md", "lang": "en"}
+{"q": "How do I require two approvals before a merge request can be merged?", "doc": "user/project/merge_requests/approvals/rules.md", "lang": "en"}
+{"q": "Can I stop the author from approving their own merge request?", "doc": "user/project/merge_requests/approvals/settings.md", "lang": "en"}
+{"q": "How do I make a merge request merge by itself when the pipeline passes?", "doc": "user/project/merge_requests/auto_merge.md", "lang": "en"}
+{"q": "How do I fix merge conflicts in the web UI?", "doc": "user/project/merge_requests/conflicts.md", "lang": "en"}
+{"q": "How do I squash all my commits into one when merging?", "doc": "user/project/merge_requests/squash_and_merge.md", "lang": "en"}
+{"q": "How do I mark a merge request as not ready yet?", "doc": "user/project/merge_requests/drafts.md", "lang": "en"}
+{"q": "How do I undo a merge request that was already merged?", "doc": "user/project/merge_requests/revert_changes.md", "lang": "en"}
+{"q": "How do I copy one commit to another branch?", "doc": "user/project/merge_requests/cherry_pick_changes.md", "lang": "en"}
+{"q": "Can a merge request wait for another merge request to merge first?", "doc": "user/project/merge_requests/dependencies.md", "lang": "en"}
+{"q": "What is the difference between merge commit, rebase and fast-forward merges?", "doc": "user/project/merge_requests/methods/_index.md", "lang": "en"}
+{"q": "Can maintainers of the upstream push to my fork's merge request branch?", "doc": "user/project/merge_requests/allow_collaboration.md", "lang": "en"}
+{"q": "How do I suggest a code change in a review comment that the author can apply?", "doc": "user/project/merge_requests/reviews/suggestions.md", "lang": "en"}
+{"q": "Can reviewers be assigned automatically?", "doc": "user/project/merge_requests/reviews/automatic_reviewer_assignment.md", "lang": "en"}
+{"q": "How do I enforce a format for merge request titles?", "doc": "user/project/merge_requests/title_validation.md", "lang": "en"}
+{"q": "How do I compare two versions of a merge request after force pushes?", "doc": "user/project/merge_requests/versions.md", "lang": "en"}
+{"q": "Can an outside system like a compliance tool block merging?", "doc": "user/project/merge_requests/status_checks.md", "lang": "en"}
+{"q": "How do I stop people from pushing directly to main?", "doc": "user/project/repository/branches/protected.md", "lang": "en"}
+{"q": "How do I change the default branch of my project?", "doc": "user/project/repository/branches/default.md", "lang": "en"}
+{"q": "Should my team use feature branches or trunk-based development?", "doc": "user/project/repository/branches/strategies/_index.md", "lang": "en"}
+{"q": "Merge request shows the pipeline is stuck and the merge button is missing, what can I check?", "doc": "user/project/merge_requests/merge_request_troubleshooting.md", "lang": "en"}
+{"q": "¿Cómo activo la autenticación de dos factores?", "doc": "user/profile/account/two_factor_authentication.md", "lang": "es"}
+{"q": "¿Cómo creo un token de acceso personal para la API?", "doc": "user/profile/personal_access_tokens.md", "lang": "es"}
+{"q": "¿Cómo evito que alguien haga push directo a la rama principal?", "doc": "user/project/repository/branches/protected.md", "lang": "es"}
+{"q": "¿Cómo resuelvo conflictos de fusión en una merge request?", "doc": "user/project/merge_requests/conflicts.md", "lang": "es"}
+{"q": "Wie füge ich einen SSH-Schlüssel zu meinem Konto hinzu?", "doc": "user/ssh.md", "lang": "de"}
+{"q": "Wie mache ich ein Issue vertraulich?", "doc": "user/project/issues/confidential_issues.md", "lang": "de"}
+{"q": "Wie kann ich mehrere Commits beim Mergen zu einem zusammenfassen?", "doc": "user/project/merge_requests/squash_and_merge.md", "lang": "de"}
+{"q": "Wie lösche ich mein Benutzerkonto?", "doc": "user/profile/account/delete_account.md", "lang": "de"}
+{"q": "Comment exiger deux approbations avant de fusionner une merge request ?", "doc": "user/project/merge_requests/approvals/rules.md", "lang": "fr"}
+{"q": "Comment importer des tickets depuis un fichier CSV ?", "doc": "user/project/issues/csv_import.md", "lang": "fr"}
+{"q": "Comment changer la branche par défaut de mon projet ?", "doc": "user/project/repository/branches/default.md", "lang": "fr"}
+{"q": "Comment réduire les e-mails de notification que je reçois ?", "doc": "user/profile/notifications.md", "lang": "fr"}
+{"q": "Como crio meu primeiro pipeline de CI/CD?", "doc": "ci/quick_start/_index.md", "lang": "pt"}
+{"q": "Como reverto uma merge request que já foi mesclada?", "doc": "user/project/merge_requests/revert_changes.md", "lang": "pt"}
+{"q": "Como adiciono um membro ao meu projeto?", "doc": "user/project/members/_index.md", "lang": "pt"}
+{"q": "كيف أفعّل المصادقة الثنائية في حسابي؟", "doc": "user/profile/account/two_factor_authentication.md", "lang": "ar"}
+{"q": "كيف أغير كلمة المرور الخاصة بي؟", "doc": "user/profile/user_passwords.md", "lang": "ar"}
+{"q": "كيف أجعل طلب الدمج يندمج تلقائياً عند نجاح خط الأنابيب؟", "doc": "user/project/merge_requests/auto_merge.md", "lang": "ar"}
+{"q": "Can I get a refund for my Premium subscription from last month?", "doc": null, "lang": "en"}
+{"q": "What's the weather in Manchester tomorrow?", "doc": null, "lang": "en"}
+{"q": "Write me a poem about kubernetes.", "doc": null, "lang": "en"}
+{"q": "My invoice shows the wrong VAT number, can you fix it?", "doc": null, "lang": "en"}
+{"q": "How do I configure Jira integration with Bitbucket?", "doc": null, "lang": "en"}
+{"q": "I want to talk to a human please", "doc": null, "lang": "en"}
+{"q": "Your service was down for 3 hours yesterday, I want compensation.", "doc": null, "lang": "en"}
+{"q": "¿Pueden cambiar el método de pago de mi factura?", "doc": null, "lang": "es"}
