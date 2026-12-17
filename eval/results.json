@@ -19,7 +19,7 @@
     "recall@5": 0.5,
     "mrr@10": 0.438
    },
-   "p50_ms": 3.3
+   "p50_ms": 4.2
   },
   "vector": {
    "all": {
@@ -40,7 +40,7 @@
     "recall@5": 0.889,
     "mrr@10": 0.838
    },
-   "p50_ms": 18.0
+   "p50_ms": 20.0
   },
   "hybrid": {
    "all": {
@@ -61,11 +61,11 @@
     "recall@5": 0.944,
     "mrr@10": 0.9
    },
-   "p50_ms": 21.2
+   "p50_ms": 23.1
   }
  },
  "answers": {
-  "provider": "ollama",
+  "provider": null,
   "model": null,
   "in_scope": 64,
   "out_of_scope": 8,
@@ -73,9 +73,9 @@
   "correct_page_cited_when_answered": 0.934,
   "answered_non_english": "17/18",
   "out_of_scope_handed_off": 0.875,
-  "avg_score_answered": 0.815,
-  "latency_ms_p50": 1784,
-  "latency_ms_p95": 2265
+  "avg_score_answered": 0.814,
+  "latency_ms_p50": 2216,
+  "latency_ms_p95": 2743
  },
  "answer_rows": [
   {
@@ -88,11 +88,11 @@
     "user/profile/account/two_factor_authentication_troubleshooting.md",
     "user/profile/account/two_factor_authentication.md"
    ],
-   "score": 0.861,
-   "grounded": 0.932,
+   "score": 0.849,
+   "grounded": 0.902,
    "relevance": 0.72,
-   "ms": 2098,
-   "text": "First, try to restore your 2FA codes from your authenticator app backup on a new device [1].\nIf you have recovery codes, use one of them to sign in to your account [4].\nYou must have enabled the authenticator backup features before losing access to your device [1].\nGitLab Support cannot assist with recovery issues related to third-party authenticator apps [1].\nIf previous options fail and you have a paid subscription, create a support request to disable 2FA [2].\nAfter regaining access, re-enable 2FA as soon as possible to keep your account secure [2]."
+   "ms": 2380,
+   "text": "You can try to restore your 2FA codes from your authenticator app backup on a new device [1]. Ensure you enabled backup features before losing access to your original phone [1]. If you have recovery codes, use one of them to sign in to your account [3]. GitLab Support cannot assist with recovery issues related to third-party authenticator apps [1]. If previous options fail and you have a paid subscription, create a support request to disable 2FA [2]. Free accounts cannot have their 2FA reset by support and will be locked out permanently [2]."
   },
   {
    "q": "How do I turn on two-factor auth for my account?",
@@ -106,10 +106,10 @@
     "user/profile/account/two_factor_authentication.md"
    ],
    "score": 0.852,
-   "grounded": 0.814,
+   "grounded": 0.813,
    "relevance": 0.816,
-   "ms": 1813,
-   "text": "To enable two-factor authentication, verify your email address first [1]. Then register an OTP authenticator, a WebAuthn device, or use email OTP [1]. You can choose from passkeys, one-time passwords, WebAuthn devices, or email codes [5]. If you have multiple methods, you can switch between them when signing in [3]. Ensure your account is set up correctly before attempting to sign in [5]. After enabling 2FA, keep it active to maintain your account security [4]."
+   "ms": 2075,
+   "text": "To enable two-factor authentication, verify your email address first [1]. Then register an OTP authenticator, a WebAuthn device, or use email OTP [1]. You can choose from passkeys, one-time passwords, WebAuthn devices, or email codes [4]. If you have multiple methods, you can switch between them during sign-in [2]. Ensure your account is not locked out by disabling 2FA before enabling it [3]. After setting up, keep your second factor secure to prevent unauthorized access [4]."
   },
   {
    "q": "How can I create a token to use the API from a script?",
@@ -118,13 +118,14 @@
    "decision": "answered",
    "cited": [
     "user/profile/personal_access_tokens.md",
+    "user/profile/personal_access_tokens.md",
     "user/profile/personal_access_tokens.md"
    ],
-   "score": 0.834,
-   "grounded": 0.834,
+   "score": 0.841,
+   "grounded": 0.853,
    "relevance": 0.75,
-   "ms": 1734,
-   "text": "You can create a personal access token programmatically using a Rails console or runner [1].  \nRun `sudo gitlab-rails console` to open the Rails session [1].  \nFind your user and create a token with specific scopes and an expiration date [1].  \nAlternatively, use the Rails runner for a single-line command execution [1].  \nFor GUI creation, select **Generate token** from your profile menu [3].  \nSave the generated token securely as it cannot be viewed again after leaving the page [3]."
+   "ms": 2202,
+   "text": "You can create a personal access token programmatically using a Rails console or runner [1].  \nRun `sudo gitlab-rails console` to open the Rails session [1].  \nFind your user and create a token with specific scopes and an expiration date [1].  \nAlternatively, use the Rails runner for a single-line command execution [1].  \nFor service accounts, you may also create tokens without an expiry date [2].  \nOr generate a legacy token manually through your profile settings [3]."
   },
   {
    "q": "How do I add an SSH key so I can push without typing my password?",
@@ -134,11 +135,11 @@
    "cited": [
     "user/ssh.md"
    ],
-   "score": 0.818,
-   "grounded": 0.831,
+   "score": 0.821,
+   "grounded": 0.838,
    "relevance": 0.714,
-   "ms": 1762,
-   "text": "To add an SSH key for password-free pushing, sign in to your GitLab account [2]. Navigate to **Edit profile** and select **Access** > **SSH keys** from the sidebar [2]. Click **Add new key** and paste the contents of your public key file into the Key box [2]. Ensure you copy the entire key starting with `ssh-rsa` or similar prefixes [2]. Provide a descriptive title for the key in the Title box [2]. Finally, select **Add key** to complete the process [2]."
+   "ms": 2055,
+   "text": "To add an SSH key for password-free pushing, sign in to your GitLab account [1]. Navigate to **Edit profile** and select **Access** > **SSH keys** from the sidebar [1]. Click **Add new key** and paste the contents of your public key file into the Key box [1]. Ensure you copy the entire key starting with `ssh-rsa` or similar prefixes [1]. Give the key a descriptive title in the Title box [1]. Finally, select **Add key** to complete the process [1]."
   },
   {
    "q": "Can I see which devices are logged into my account and sign one out?",
@@ -151,11 +152,11 @@
     "user/profile/service_accounts.md",
     "user/profile/personal_access_tokens.md"
    ],
-   "score": 0.735,
-   "grounded": 0.634,
+   "score": 0.766,
+   "grounded": 0.713,
    "relevance": 0.703,
-   "ms": 1407,
-   "text": "No information about viewing or signing out of devices is provided in the sources. The available sources only cover managing personal access tokens for service accounts [1], requesting account access [2], deleting service accounts [3], and token expiry calendars [4]. There are no instructions on how to see logged-in devices or sign them out. You cannot perform these actions using the described steps."
+   "ms": 1847,
+   "text": "No information about viewing or signing out of devices is provided in the sources. The available sources only cover managing personal access tokens for service accounts [1], requesting account access [2], deleting service accounts [3], and token expiry calendars [4]. There are no instructions on how to see logged-in devices or sign them out. You may need to contact GitLab Support for this specific feature [2]."
   },
   {
    "q": "I'm getting too many emails from GitLab, how do I change what I get notified about?",
@@ -165,13 +166,14 @@
    "cited": [
     "user/profile/notifications.md",
     "user/profile/notifications.md",
+    "user/profile/notifications.md",
     "user/profile/notifications.md"
    ],
-   "score": 0.857,
-   "grounded": 0.82,
+   "score": 0.859,
+   "grounded": 0.827,
    "relevance": 0.822,
-   "ms": 1957,
-   "text": "You can filter notification emails using specific headers in your email client [1].  \nHeaders like `X-GitLab-Project-Id` or `X-GitLab-Group-Path` help identify the source of each email [1].  \nUse these headers to create filters that only show relevant notifications [2].  \nAlternatively, you can adjust your notification settings directly in GitLab [3].  \nGo to Preferences > Notifications to manage which events you receive [3].  \nSet global or project-specific notification levels to control what you get notified about [3]."
+   "ms": 2754,
+   "text": "You can filter notification emails using specific headers like `X-GitLab-Project-Id` or `X-GitLab-Group-Path` [1].  \nTo stop receiving all notifications, set your global notification level to **Disabled** in Preferences > Notifications [2].  \nIf you belong to groups or projects, also set their notification settings to **Global** or **Disabled** [2].  \nEnsure your email provider isn't blocking emails from GitLab's IP addresses [3].  \nYou can use the `List-Unsubscribe` header in emails to automatically unsubscribe via software [4].  \nReplying by email with a unique token allows you to manage replies directly [1]."
   },
   {
    "q": "How do I switch to dark mode?",
@@ -179,13 +181,14 @@
    "expected": "user/profile/preferences.md",
    "decision": "answered",
    "cited": [
+    "user/profile/preferences.md",
     "user/profile/preferences.md"
    ],
    "score": 0.806,
-   "grounded": 0.862,
+   "grounded": 0.863,
    "relevance": 0.653,
-   "ms": 1032,
-   "text": "Go to Profile preferences > Change the mode [1].  \nSelect your avatar in the upper-right corner [1].  \nChoose Preferences from the menu [1].  \nOn the Appearance tab, select an option in the Color mode section [1].  \nClick Save changes to apply the dark mode [1]."
+   "ms": 1543,
+   "text": "Go to Profile preferences > Change the mode [1]. Select your avatar in the upper-right corner [1]. Choose Preferences from the menu [2]. On the Appearance tab, select an option in the Color mode section [1]. Click Save changes to apply the dark mode [1]."
   },
   {
    "q": "How do I change my password?",
@@ -198,7 +201,7 @@
    "score": 0.817,
    "grounded": 0.876,
    "relevance": 0.667,
-   "ms": 1360,
+   "ms": 1607,
    "text": "To change your password, select your avatar in the upper-right corner [1]. Then choose **Edit profile** from the menu [1]. In the left sidebar, go to **Access** > **Password and authentication** [1]. Click **Change password** to proceed [1]. Enter your current password in the first text box [1]. Input your new password and confirm it in the second box [1]. Finally, select **Save password** to complete the process [1]."
   },
   {
@@ -215,7 +218,7 @@
    "score": 0.78,
    "grounded": 0.8,
    "relevance": 0.651,
-   "ms": 1704,
+   "ms": 1933,
    "text": "Yes, you can save reply snippets as comment templates [1]. You can create these templates for your own use or share them with a group or project [2][3][4]. These templates work in merge requests, issues, epics, and work items [1]. To create one, select your avatar and go to Preferences > Comment templates [2]. Alternatively, you can manage templates directly from the comment toolbar for groups or projects [3][4]."
   },
   {
@@ -230,8 +233,8 @@
    "score": 0.819,
    "grounded": 0.845,
    "relevance": 0.702,
-   "ms": 1667,
-   "text": "A service account represents non-human entities used for automated actions or scheduled processes [5].  \nYou can create up to 100 service accounts per GitLab Self-Managed instance [1].  \nTo make one, go to the Service accounts page and select **Add service account** [1].  \nEnter a name for the account, as a username will be generated automatically [1].  \nFinally, select **Create service account** to complete the process [1]."
+   "ms": 1839,
+   "text": "A service account represents non-human entities used for automated actions or scheduled processes [2].  \nYou can create up to 100 service accounts per GitLab Self-Managed instance [1].  \nTo make one, go to the Service accounts page and select **Add service account** [1].  \nEnter a name for the account, as a username will be generated automatically [1].  \nFinally, select **Create service account** to complete the process [1]."
   },
   {
    "q": "Who gets my account if I die?",
@@ -241,11 +244,11 @@
    "cited": [
     "user/profile/account/account_succession.md"
    ],
-   "score": 0.83,
-   "grounded": 0.893,
+   "score": 0.823,
+   "grounded": 0.876,
    "relevance": 0.683,
-   "ms": 1053,
-   "text": "If you die, your designated account successor can assume permanent ownership of your GitLab account [1]. This successor obtains full access to your account after taking ownership [1]. All activity performed by them is still associated with your username and user ID [1]. You must specify the relationship between yourself and the account successor when designating them [1]."
+   "ms": 1415,
+   "text": "Your designated account successor can assume permanent ownership of your GitLab account in the event of your death [1]. This person can permanently obtain full access to your account. All activity performed after they take ownership is associated with your username and user ID. You must also specify their relationship to you when designating a successor [1]."
   },
   {
    "q": "How do I delete my GitLab account?",
@@ -253,14 +256,13 @@
    "expected": "user/profile/account/delete_account.md",
    "decision": "answered",
    "cited": [
-    "user/profile/account/delete_account.md",
     "user/profile/account/delete_account.md"
    ],
-   "score": 0.856,
-   "grounded": 0.869,
+   "score": 0.859,
+   "grounded": 0.877,
    "relevance": 0.771,
-   "ms": 1651,
-   "text": "To delete your own account on GitLab Self-Managed, select your avatar in the upper-right corner [2]. Then choose **Edit profile** from the dropdown menu [2]. Navigate to **Account** in the left sidebar and select **Delete account** [2]. You can also schedule the deletion instead of deleting immediately [3]. Note that after deletion, another user may create an account with your username [2]. If you cannot delete your account on GitLab.com, submit a personal data request [2]."
+   "ms": 2166,
+   "text": "To delete your own account on GitLab.com, select your avatar in the upper-right corner [1]. Then choose **Edit profile** from the dropdown menu [1]. Navigate to **Account** in the left sidebar and select **Delete account** [1]. If you are on GitLab Self-Managed, you may need to enable the `delay_user_account_self_deletion` setting via the API [1]. Your account will enter a pending deletion state that typically completes within hours [1]. Note that if another user takes your username, you cannot reclaim it [1]."
   },
   {
    "q": "What do the colored squares on my profile activity graph mean?",
@@ -268,11 +270,11 @@
    "expected": "user/profile/contributions_calendar.md",
    "decision": "handoff",
    "cited": [],
-   "score": 0.544,
-   "grounded": 0.757,
+   "score": 0.575,
+   "grounded": 0.833,
    "relevance": 0.604,
-   "ms": 1382,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1020)."
+   "ms": 1953,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1084)."
   },
   {
    "q": "How do I set up my first pipeline with a .gitlab-ci.yml file?",
@@ -281,15 +283,14 @@
    "decision": "answered",
    "cited": [
     "ci/quick_start/_index.md",
-    "ci/quick_start/tutorial.md",
     "ci/quick_start/_index.md",
     "ci/quick_start/_index.md"
    ],
-   "score": 0.815,
-   "grounded": 0.753,
+   "score": 0.84,
+   "grounded": 0.815,
    "relevance": 0.785,
-   "ms": 2042,
-   "text": "To create your first pipeline, start by creating a `.gitlab-ci.yml` file in the root of your project [4]. You can create this file using the plus icon in the upper-right corner of the file list [1]. Paste sample YAML code into the file to define jobs and stages [1]. Ensure you have runners available before committing the file [4]. Commit and push the changes to trigger the pipeline execution [2]. View the resulting pipeline status and job details in the CI/CD section [3]."
+   "ms": 2428,
+   "text": "To create your first pipeline, start by creating a `.gitlab-ci.yml` file in the root of your project [3]. You can do this by selecting your project from the top bar and using the plus icon to add a new file [1]. Name the file `.gitlab-ci.yml` and paste sample YAML code defining jobs and stages into it [1]. Ensure you have runners available before committing the file to trigger the pipeline execution [3]. Once committed, GitLab will run your jobs and display the results in the pipeline list [2]. You can view detailed logs and status by selecting a specific job within the pipeline graph [2]."
   },
   {
    "q": "How do I build a pipeline with multiple stages and child pipelines?",
@@ -299,14 +300,13 @@
    "cited": [
     "ci/quick_start/tutorial.md",
     "ci/quick_start/_index.md",
-    "ci/quick_start/tutorial.md",
     "ci/quick_start/tutorial.md"
    ],
-   "score": 0.731,
-   "grounded": 0.757,
+   "score": 0.73,
+   "grounded": 0.756,
    "relevance": 0.57,
-   "ms": 2299,
-   "text": "To create a pipeline with multiple stages, define a `stages` list in your `.gitlab-ci.yml` file [1]. Each job must specify a `stage` to determine its execution order [1]. You can run jobs in parallel within the same stage while waiting for previous stages to complete [1]. To include child pipelines, use the `include` directive to reference other pipeline files [2]. Child pipelines are triggered based on the rules defined in their own configuration [3]. Ensure all stages and jobs are correctly configured before running the pipeline [4]."
+   "ms": 2676,
+   "text": "To create a pipeline with multiple stages, define a `stages` list in your `.gitlab-ci.yml` file [1]. Each job must specify a `stage` to determine its execution order [1]. You can run jobs in parallel within the same stage while waiting for previous stages to complete [1]. To include child pipelines, use the `include` directive to reference other pipeline files [2]. Child pipelines are triggered automatically when referenced from a parent pipeline configuration [2]. Ensure all stages and their dependencies are correctly defined before running the pipeline [3]."
   },
   {
    "q": "How can I make an issue only visible to project members?",
@@ -314,13 +314,14 @@
    "expected": "user/project/issues/confidential_issues.md",
    "decision": "answered",
    "cited": [
+    "user/project/members/_index.md",
     "user/project/issues/confidential_issues.md"
    ],
-   "score": 0.836,
-   "grounded": 0.831,
+   "score": 0.849,
+   "grounded": 0.862,
    "relevance": 0.76,
-   "ms": 1181,
-   "text": "You can make an issue confidential so it is only visible to project members [5].  \nTo do this, you must create or edit the issue directly [5].  \nEnsure you have at least the Planner role for your project [5].  \nIf the issue has child tasks, make them confidential first [5].  \nA confidential issue can only contain confidential children [5]."
+   "ms": 2171,
+   "text": "You can make an issue confidential to limit its visibility [2].  \nThis requires you to have the Planner, Reporter, Developer, Maintainer, or Owner role [2].  \nIf the issue has child tasks, you must first make them confidential [2].  \nA confidential issue can only contain confidential children [2].  \nConfidential issues are visible only to project members with appropriate permissions [1]."
   },
   {
    "q": "Can I import a bunch of issues from a spreadsheet?",
@@ -331,11 +332,11 @@
     "user/project/issues/csv_import.md",
     "user/project/issues/csv_import.md"
    ],
-   "score": 0.809,
-   "grounded": 0.804,
+   "score": 0.797,
+   "grounded": 0.775,
    "relevance": 0.718,
-   "ms": 1667,
-   "text": "Yes, you can import issues from a CSV file using the Issues page [1]. Navigate to your project's Issues page and select **Import CSV** [1]. Choose the spreadsheet file you want to upload and click **Import issues** [1]. Ensure your CSV includes required columns like title and description [2]. You must have roles such as Planner, Reporter, or Owner to perform this action [2]. A notification email will be sent if errors occur or the import finishes [1]."
+   "ms": 2757,
+   "text": "Yes, you can import issues from a CSV file using the Issues page [1]. Navigate to your project's Issues page and select the import option based on whether issues exist [1]. Upload your spreadsheet file and confirm the import action [1]. Ensure your CSV includes required columns like title and description [2]. You must have roles such as Planner, Reporter, or Owner to perform this task [2]. A notification email will be sent if errors occur or the import finishes [1]."
   },
   {
    "q": "How do I download all issues as a CSV?",
@@ -343,14 +344,13 @@
    "expected": "user/project/issues/csv_export.md",
    "decision": "answered",
    "cited": [
-    "user/project/issues/csv_export.md",
     "user/project/issues/csv_export.md"
    ],
-   "score": 0.806,
-   "grounded": 0.827,
+   "score": 0.825,
+   "grounded": 0.876,
    "relevance": 0.687,
-   "ms": 1860,
-   "text": "To download all issues as a CSV, select **Plan** > **Work items** in the left sidebar [1].\nFilter the list by setting **Type** to **Issue** [1].\nClick **Actions** in the upper-right corner and choose **Export as CSV** [1].\nVerify your email address and click **Export issues** to start the download [1].\nThe exported file will be sent to your default notification email address [4].\nNote that this feature is not available for groups, only individual projects [1]."
+   "ms": 2610,
+   "text": "You can export issues from individual projects but not groups [1].\nNavigate to your project and select **Plan** > **Work items** in the sidebar [1].\nFilter the list by **Type** = **Issue** if needed [1].\nClick **Actions** in the upper-right corner and choose **Export as CSV** [1].\nVerify the email address and select **Export issues** to start the download [1].\nNote that attachments are not included in the exported CSV file [1]."
   },
   {
    "q": "How do I set a deadline on an issue?",
@@ -358,11 +358,11 @@
    "expected": "user/project/issues/due_dates.md",
    "decision": "handoff",
    "cited": [],
-   "score": null,
-   "grounded": null,
-   "relevance": 0.8135858400361786,
-   "ms": 1416,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1021)."
+   "score": 0.587,
+   "grounded": 0.653,
+   "relevance": 0.814,
+   "ms": 3650,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1085)."
   },
   {
    "q": "Can more than one person be assigned to the same issue?",
@@ -372,11 +372,11 @@
    "cited": [
     "user/project/issues/multiple_assignees_for_issues.md"
    ],
-   "score": 0.82,
-   "grounded": 0.858,
+   "score": 0.854,
+   "grounded": 0.943,
    "relevance": 0.692,
-   "ms": 1465,
-   "text": "Yes, you can assign multiple users to the same issue.  \nGo to your project and select **Plan** > **Work items**.  \nFilter by **Type** = **Issue** and choose your specific issue.  \nClick **Edit** in the **Assignees** section on the right sidebar.  \nSelect the users from the dropdown list, which stays open for multiple selections.  \nFinally, click **Apply** or select any area outside the dropdown to save your choices [1]."
+   "ms": 1895,
+   "text": "Yes, multiple users can be assigned to the same issue [1].  \nTo do this, select **Edit** in the **Assignees** section of the right sidebar [1].  \nThen choose more than one user from the dropdown list [1].  \nGitLab saves your selections only when you close the dropdown list [1].  \nYou can also use the `/assign` quick action to add assignees [1]."
   },
   {
    "q": "How do I mark that one issue blocks another?",
@@ -385,13 +385,14 @@
    "decision": "answered",
    "cited": [
     "user/project/issues/sorting_issue_lists.md",
+    "user/project/issues/managing_issues.md",
     "user/project/issues/create_issues.md"
    ],
-   "score": 0.803,
-   "grounded": 0.858,
+   "score": 0.81,
+   "grounded": 0.875,
    "relevance": 0.651,
-   "ms": 1662,
-   "text": "To sort your issue list by blocking issues, use the \"Sort by blocking issues\" option available in Premium and Ultimate tiers [1]. This action sorts the list in descending order based on how many issues each item is blocking [1]. You can also create a new issue from an existing one to establish a relationship between them [5]. When creating the new issue, check the \"Relate to issue\" box to link it to the original issue [5]. Note that this linking feature does not automatically mark one issue as blocking another in the list view [1]."
+   "ms": 2164,
+   "text": "To sort your issue list by blocking issues, use the \"Sort by blocking issues\" option available in Premium and Ultimate tiers [1]. This sorts the list descending by the number of issues each issue is blocking [1]. You can also create a new issue from an existing one to mark them as related using the \"New related issue\" action [3]. When creating this new issue, check the \"Relate to issue\" box to link them [3]. Note that quick actions like `/duplicate` allow you to close an issue and mark it as a duplicate of another [2]."
   },
   {
    "q": "How do I reference an issue from a commit message so they link?",
@@ -403,11 +404,11 @@
     "user/project/issues/managing_issues.md",
     "user/project/merge_requests/commit_templates.md"
    ],
-   "score": 0.886,
-   "grounded": 0.889,
+   "score": 0.876,
+   "grounded": 0.865,
    "relevance": 0.825,
-   "ms": 2125,
-   "text": "To link an issue in the same project, add `#<issue_number>` to your commit message [1].\nFor issues in a different project within the same group, use `<project_name>#<issue_number>` [1].\nIf the issue is in a different group, include the full URL of the issue [1].\nGitLab converts only the first 1,000 full URLs into links [1].\nYou can also copy an issue reference from the left sidebar and paste it into your commit message [2].\nUsing `{%{issues}%}` in a template will automatically include all issues mentioned in the merge request description [4]."
+   "ms": 2743,
+   "text": "To link an issue in the same project, add `#<issue_number>` to your commit message [1].  \nFor issues in a different project within the same group, use `<project_name>#<issue_number>` [1].  \nTo reference an issue from another group, include the full URL of the issue [1].  \nYou can also copy a short reference like `namespace/project-name#123` and paste it into your commit message [2].  \nGitLab will automatically convert the first 1,000 characters of these URLs into clickable links [1].  \nUsing templates with `%{issues}` can help include all referenced issues from a merge request description [3]."
   },
   {
    "q": "How do I move or close an issue, or bulk edit several?",
@@ -417,14 +418,13 @@
    "cited": [
     "user/project/issues/managing_issues.md",
     "user/project/issues/managing_issues.md",
-    "user/project/issues/managing_issues.md",
     "user/project/issues/managing_issues.md"
    ],
-   "score": 0.886,
-   "grounded": 0.9,
+   "score": 0.873,
+   "grounded": 0.868,
    "relevance": 0.814,
-   "ms": 2826,
-   "text": "To move a single issue, select it and use the **Move** action from the more options menu [3].  \nYou can also use the `/move` quick action in a comment or description [3].  \nMoving an issue copies it to the target project along with its comments and attachments [5].  \nTo close an issue, drag it to the **Closed** list in an issue board [4].  \nAlternatively, select the issue and choose **Close issue** from the more actions menu [4].  \nYou can also use the `/close` quick action in a comment or description [4].  \nFor bulk editing, go to **Plan > Work items**, filter by **Issue**, and select **Bulk edit** [1].  \nChoose the fields you want to modify from the sidebar that appears on the right [1].  \nFinally, click **Update selected** to apply your changes [1]."
+   "ms": 2996,
+   "text": "To move a single issue, select it and use the **Move** action from the more options menu [2].  \nMoving an issue copies it to the target project while keeping the original [2].  \nTo close an issue, drag it to the **Closed** list or use the **Close issue** action [3].  \nClosing marks the issue as resolved without deleting it [3].  \nTo bulk edit multiple issues, go to **Plan > Work items** and filter by **Issue** [1].  \nSelect the issues you want to modify and change fields like state or assignees [1].  \nFinally, click **Update selected** to apply all changes at once [1]."
   },
   {
    "q": "How do I attach a Zoom call link to an issue?",
@@ -435,11 +435,11 @@
     "user/project/issues/associate_zoom_meeting.md",
     "user/project/issues/associate_zoom_meeting.md"
    ],
-   "score": 0.892,
-   "grounded": 0.91,
+   "score": 0.884,
+   "grounded": 0.89,
    "relevance": 0.819,
-   "ms": 2073,
-   "text": "To attach a Zoom meeting link to an issue, use the `/zoom` quick action followed by your valid Zoom URL in a comment [1].  \nIf you have the Reporter, Developer, Maintainer, or Owner role, a system alert will confirm the addition [1].  \nThe Zoom link will be added to the issue description and a join button will appear under the title [1].  \nYou can only attach one Zoom meeting per issue; adding a second requires removing the first one [1].  \nTo remove an existing Zoom meeting, use the `/remove_zoom` quick action in a comment [2].  \nA system alert will notify you that the meeting URL was successfully removed if you have the required role [2]."
+   "ms": 2348,
+   "text": "To attach a Zoom meeting link to an issue, use the `/zoom` quick action followed by your valid Zoom URL in a comment [1].\nIf you have the Reporter, Developer, Maintainer, or Owner role, a system alert will confirm the addition [1].\nThe Zoom link will automatically appear as a button under the issue title [1].\nYou can only attach one Zoom meeting to an issue at a time [1].\nTo remove an existing Zoom meeting, use the `/remove_zoom` quick action [2].\nA system alert will notify you if the removal was successful [2]."
   },
   {
    "q": "How do I give someone access to my project as a developer?",
@@ -449,11 +449,11 @@
    "cited": [
     "user/project/members/_index.md"
    ],
-   "score": 0.82,
-   "grounded": 0.85,
+   "score": 0.825,
+   "grounded": 0.861,
    "relevance": 0.7,
-   "ms": 1596,
-   "text": "To give someone access, you must first add them as a member of your project [4]. In the top bar, select **Search or go to** and find your project [4]. In the left sidebar, select **Manage** > **Members** [4]. Select **Invite members** from the options provided [4]. Enter the user's username or email address if they do not have an account [4]. Finally, select a default role such as Developer and click **Invite** [4]."
+   "ms": 2188,
+   "text": "To give someone access, you must first add them as a direct member of the project [1]. In the top bar, select **Search or go to** and find your project [1]. In the left sidebar, select **Manage** > **Members** [1]. Select **Invite members** from the menu [1]. Enter the user's username or email address if they do not have an account [1]. Finally, select a default role such as Developer and click **Invite** [1]."
   },
   {
    "q": "Can I share a project with a whole other group?",
@@ -463,14 +463,13 @@
    "cited": [
     "user/project/members/sharing_projects_groups.md",
     "user/project/members/sharing_projects_groups.md",
-    "user/project/members/sharing_projects_groups.md",
     "user/project/members/sharing_projects_groups.md"
    ],
-   "score": 0.89,
-   "grounded": 0.89,
+   "score": 0.893,
+   "grounded": 0.898,
    "relevance": 0.834,
-   "ms": 2210,
-   "text": "Yes, you can share a project with another group using the **Invite a group** action [4].  \nWhen you invite a group, its direct and inherited members gain access to the project [1].  \nOnly members of the invited group will have access unless you explicitly invite subgroups [1].  \nThe visibility level of the invited group cannot be more restrictive than the project's [2].  \nIf your project's top-level group prevents sharing outside the hierarchy, the invited group must be in the same namespace [2].  \nTo prevent future sharing with other groups, you can enable the setting \"Projects in `<group_name>` cannot be shared with other groups\" [3]."
+   "ms": 2663,
+   "text": "Yes, you can share a project with another group using the **Invite a group** action [3].  \nWhen you invite a group, its direct and inherited members gain access to the project [1].  \nIf you want subgroup members to access the project, you must explicitly invite that subgroup [1].  \nThe visibility level of the invited group cannot be more restrictive than the project's [1].  \nYou can prevent sharing with other groups by enabling the relevant setting in your group settings [2].  \nTo view shared projects, go to your group page and select the **Shared projects** tab [3]."
   },
   {
    "q": "How do I require two approvals before a merge request can be merged?",
@@ -482,11 +481,11 @@
     "user/project/merge_requests/approvals/_index.md",
     "user/project/merge_requests/approvals/_index.md"
    ],
-   "score": 0.87,
-   "grounded": 0.819,
+   "score": 0.862,
+   "grounded": 0.798,
    "relevance": 0.855,
-   "ms": 1831,
-   "text": "You can set approval rules when creating or editing a merge request to require specific roles [1].  \nGo to the **Approval Rules** section and add the required approvers [1].  \nEnsure that at least two distinct users meet the eligibility criteria, such as Developer, Maintainer, or Owner [1].  \nOnce configured, the system will enforce these rules before allowing the merge request to be merged [2].  \nYou can also prevent the merge request creator from approving their own work using the relevant setting [4].  \nAfter setting up the rules, eligible approvers must manually approve the request in the widget or via a comment [2]."
+   "ms": 2129,
+   "text": "You cannot directly set a specific number of required approvals in the provided sources. The documents only explain how to override existing rules or view approval statuses [1][3]. You must configure your project's approval settings through the Merge request approval rules section [1]. Once configured, eligible approvers can approve the merge request using the widget or `/approve` command [2]. The system will then block merging until the required number of approvals is met [2]."
   },
   {
    "q": "Can I stop the author from approving their own merge request?",
@@ -494,15 +493,14 @@
    "expected": "user/project/merge_requests/approvals/settings.md",
    "decision": "answered",
    "cited": [
-    "user/project/merge_requests/approvals/rules.md",
     "user/project/merge_requests/approvals/settings.md",
     "user/project/merge_requests/approvals/_index.md"
    ],
-   "score": 0.89,
-   "grounded": 0.865,
+   "score": 0.885,
+   "grounded": 0.852,
    "relevance": 0.861,
-   "ms": 1784,
-   "text": "Yes, you can prevent the author from approving their own merge request by enabling the **Prevent approval by merge request creator** setting [3]. To do this, go to your project settings and select **Merge requests** in the left sidebar [2]. Scroll down to the **Approval settings** section within the Merge request approvals area [2]. Uncheck the box labeled **Prevent approval by merge request creator (author)** [2]. Finally, click **Save changes** to apply the new rule [2]. Note that administrators can override this setting for your project or instance [1]."
+   "ms": 1958,
+   "text": "Yes, you can prevent the author from approving their own merge request by enabling the **Prevent approval by merge request creator** setting [2]. To do this, go to your project settings and select **Merge requests** in the left sidebar [1]. Scroll down to the **Approval settings** section within the Merge request approvals area [1]. Uncheck the box labeled **Prevent approval by merge request creator (author)** [1]. Finally, click **Save changes** to apply the new rule [1]. Note that administrators can override this setting for your entire instance [1]."
   },
   {
    "q": "How do I make a merge request merge by itself when the pipeline passes?",
@@ -512,13 +510,14 @@
    "cited": [
     "user/project/merge_requests/auto_merge.md",
     "user/project/merge_requests/auto_merge.md",
+    "user/project/merge_requests/auto_merge.md",
     "user/project/merge_requests/auto_merge.md"
    ],
-   "score": 0.898,
-   "grounded": 0.923,
+   "score": 0.894,
+   "grounded": 0.913,
    "relevance": 0.823,
-   "ms": 1934,
-   "text": "To require a successful pipeline for merging, select **Pipelines must succeed** in the Merge checks section [3]. Ensure your project's CI/CD configuration runs a pipeline for every merge request [3]. If multiple pipeline types exist, merge request pipelines take precedence over others [1]. You can also use the `merge_request.merge_when_pipeline_succeeds` push option from the command line [4]. Alternatively, set the merge request to auto-merge via the user interface after reviewing reports [4]."
+   "ms": 2564,
+   "text": "To require a successful pipeline before merging, select **Pipelines must succeed** in the Merge checks section [3]. Ensure your CI/CD configuration runs a pipeline for every merge request to avoid conflicts [2]. If multiple pipeline types exist, merge request pipelines take precedence over others [1]. You can also enable auto-merge by selecting **Set to auto-merge** in the merge request reports [4]. This setting prevents merging if no pipeline exists or if the pipeline fails [3]."
   },
   {
    "q": "How do I fix merge conflicts in the web UI?",
@@ -528,14 +527,13 @@
    "cited": [
     "user/project/merge_requests/conflicts.md",
     "user/project/merge_requests/conflicts.md",
-    "user/project/merge_requests/conflicts.md",
     "user/project/merge_requests/conflicts.md"
    ],
-   "score": 0.834,
-   "grounded": 0.853,
+   "score": 0.817,
+   "grounded": 0.81,
    "relevance": 0.732,
-   "ms": 2023,
-   "text": "You can resolve conflicts automatically using GitLab Duo if your files meet specific criteria [2]. This feature requires a Developer, Maintainer, or Owner role with push access to the source branch [1]. First, find your project and merge request in the Code section [3]. Then select **Resolve conflicts** from the merge request reports [5]. Choose either **Resolve with GitLab Duo** for automation or manually edit lines using the inline editor [3]. Finally, enter a commit message and select **Commit to source branch** [5]."
+   "ms": 2619,
+   "text": "You can resolve conflicts automatically using GitLab Duo if you have Premium or Ultimate access [1]. This feature analyzes and fixes conflicts without manual intervention [1]. Alternatively, you can resolve conflicts manually in the UI for eligible files [2]. Eligible files must be non-binary text, under 200 KB, use UTF-8 encoding, and exist at the same path [2]. To resolve manually, select **Resolve conflicts** from the merge request reports section [3]. Then edit the conflicting lines directly in the inline editor [3]. Finally, enter a commit message and select **Commit to source branch** [3]."
   },
   {
    "q": "How do I squash all my commits into one when merging?",
@@ -544,14 +542,13 @@
    "decision": "answered",
    "cited": [
     "user/project/merge_requests/squash_and_merge.md",
-    "user/project/merge_requests/methods/_index.md",
-    "user/project/merge_requests/squash_and_merge.md"
+    "user/project/merge_requests/methods/_index.md"
    ],
    "score": 0.859,
-   "grounded": 0.865,
+   "grounded": 0.866,
    "relevance": 0.782,
-   "ms": 1702,
-   "text": "To squash commits during a merge, enable the **Squash commits** checkbox in your merge request widget [2]. This combines all commits from the source branch into a single commit before merging [3]. The resulting history will show one new commit containing all changes from the feature branch [4]. You can modify the squash commit message or merge commit message if needed [2]. Note that this process still creates a separate merge commit unless fast-forward merges are enabled [4]."
+   "ms": 2457,
+   "text": "To squash commits during a merge, ensure the **Squash commits** checkbox is selected in the merge request widget [1]. This option only appears if your project allows squashing options [1]. When merging, all commits from the source branch are combined into a single commit before being fast-forwarded [2]. The resulting history will show one commit containing all changes from the feature branch [2]. You can optionally modify the squash or merge commit messages before finalizing the merge [1]. This process is equivalent to running `git merge --squash` followed by `git commit` [2]."
   },
   {
    "q": "How do I mark a merge request as not ready yet?",
@@ -561,11 +558,11 @@
    "cited": [
     "user/project/merge_requests/drafts.md"
    ],
-   "score": 0.865,
-   "grounded": 0.869,
+   "score": 0.864,
+   "grounded": 0.866,
    "relevance": 0.794,
-   "ms": 1529,
-   "text": "You can mark a merge request as a draft by selecting **Mark as draft** in the upper-right corner [2]. Alternatively, add `[Draft]`, `Draft:`, or `(Draft)` to the beginning of the title [2]. You may also select **Mark as draft** below the **Title** field while editing [2]. Adding the `/draft` quick action in a comment is another method [2]. Creating a commit with `draft:` in the message does not toggle the flag [2]."
+   "ms": 1960,
+   "text": "You can mark a merge request as a draft by selecting **Mark as draft** in the upper-right corner [1]. Alternatively, add `[Draft]`, `Draft:`, or `(Draft)` to the beginning of the title [1]. You may also select **Mark as draft** below the **Title** field when editing [1]. Adding the `/draft` quick action in a comment is another method [1]. Creating a commit with `draft:` in the message does not toggle the flag [1]."
   },
   {
    "q": "How do I undo a merge request that was already merged?",
@@ -575,11 +572,11 @@
    "cited": [
     "user/project/merge_requests/revert_changes.md"
    ],
-   "score": 0.873,
-   "grounded": 0.866,
+   "score": 0.87,
+   "grounded": 0.859,
    "relevance": 0.816,
-   "ms": 2518,
-   "text": "To revert changes after a merge request has been merged, you must have the role to edit merge requests and add code [2]. Your project must use the **Merge Commit** method set in **Settings** > **Merge requests** [2]. You can only revert fast-forwarded commits if they are squashed or contain a single commit [2]. First, find your project in the top bar and select **Code** > **Merge requests** in the sidebar [2]. From the secondary menu, select **Merged** and choose the specific merge request you want to revert [2]. Scroll to the report area showing **Merged by** information and select **Revert** [2]. In the **Revert in branch** field, choose the target branch for your changes [2]. You can either clear **Start a new merge request** to revert immediately or create a new merge request to review the changes [2]."
+   "ms": 2480,
+   "text": "To revert changes after a merge request has been merged, you must have the role to edit merge requests and add code [1]. Your project must use the **Merge Commit** method set in settings [1]. You can only revert fast-forwarded commits if they are squashed or contain a single commit [1]. First, find your project and select **Code** > **Merge requests** from the sidebar [1]. Then, locate the merged merge request under the **Merged** section [1]. Select **Revert** to begin the process [1]. Choose the target branch for the revert and decide whether to start a new merge request or revert immediately [1]."
   },
   {
    "q": "How do I copy one commit to another branch?",
@@ -589,11 +586,11 @@
    "cited": [
     "user/project/merge_requests/cherry_pick_changes.md"
    ],
-   "score": 0.798,
-   "grounded": 0.837,
+   "score": 0.782,
+   "grounded": 0.797,
    "relevance": 0.659,
-   "ms": 1691,
-   "text": "To copy a single commit to another branch, you can use the cherry-pick feature in GitLab. This process takes one commit from a source branch and adds it as the latest commit on a target branch [1]. You can perform this action using the GitLab UI for projects or project forks [1]. For example, you might backport bug fixes from the default branch to previous release branches [1]. The rest of the commits in the source branch remain unchanged during this operation [1]."
+   "ms": 2209,
+   "text": "You can use the cherry-pick feature to take a single commit from one branch and add it as the latest commit on another branch [1]. This is useful when you need specific changes without copying the entire branch history [1]. You can perform this action using the GitLab UI for both projects and project forks [1]. The process involves selecting the source commit, choosing the target branch, and confirming the cherry-pick operation [1]. After the operation, a new commit will appear on the target branch while the original remains unchanged [1]."
   },
   {
    "q": "Can a merge request wait for another merge request to merge first?",
@@ -605,11 +602,11 @@
     "user/project/merge_requests/dependencies.md",
     "user/project/merge_requests/dependencies.md"
    ],
-   "score": 0.86,
-   "grounded": 0.882,
+   "score": 0.859,
+   "grounded": 0.879,
    "relevance": 0.769,
-   "ms": 1746,
-   "text": "Yes, you can prevent a merge request from merging until other specific work merges [1]. This dependency works even if the merge request is in a different project [1]. You must have the Developer, Maintainer, or Owner role to create this dependency [1]. The dependent merge request must be in a Premium or Ultimate tier project [1]. To set this up, paste the reference or URL of the required merge requests [3]. Until all dependencies merge, your merge request cannot be merged [5]."
+   "ms": 2269,
+   "text": "Yes, you can prevent a merge request from merging until other specific work merges [1]. This dependency works even if the merge request is in a different project [1]. You must have the Developer, Maintainer, or Owner role to create this dependency [1]. The dependent merge request must be in a Premium or Ultimate tier project [1]. To set this up, paste the reference or URL of the required merge requests [2]. Until all dependencies merge, your merge request cannot merge [3]."
   },
   {
    "q": "What is the difference between merge commit, rebase and fast-forward merges?",
@@ -619,14 +616,13 @@
    "cited": [
     "user/project/merge_requests/methods/_index.md",
     "user/project/merge_requests/methods/_index.md",
-    "user/project/merge_requests/methods/_index.md",
     "user/project/merge_requests/methods/_index.md"
    ],
-   "score": 0.855,
-   "grounded": 0.885,
+   "score": 0.853,
+   "grounded": 0.882,
    "relevance": 0.752,
-   "ms": 2066,
-   "text": "A merge commit creates a new commit for every merge regardless of history [3].\nFast-forward merge retains linear history without creating merge commits [1].\nRebase is required if the target branch has diverged from the source branch [2].\nIf fast-forward is not possible, users can choose to rebase instead [4].\nMerge commit with semi-linear history creates a cleaner history while tracking merges [4].\nThe default method always creates a separate merge commit even if squashed [3]."
+   "ms": 2679,
+   "text": "A merge commit creates a new commit for every merge regardless of history [3].\nFast-forward merge retains linear history without creating merge commits [1].\nRebase is required if the target branch has diverged from the source branch [2].\nIf fast-forward is not possible, users can choose to rebase instead [2].\nMerge commit with semi-linear history creates a cleaner history while enabling traceability [2].\nThe default method always creates a separate merge commit even if squashed [3]."
   },
   {
    "q": "Can maintainers of the upstream push to my fork's merge request branch?",
@@ -635,14 +631,15 @@
    "decision": "answered",
    "cited": [
     "user/project/merge_requests/allow_collaboration.md",
-    "user/project/merge_requests/creating_merge_requests.md",
-    "user/project/merge_requests/_index.md"
+    "user/project/merge_requests/_index.md",
+    "user/project/merge_requests/confidential.md",
+    "user/project/merge_requests/approvals/rules.md"
    ],
-   "score": 0.861,
-   "grounded": 0.871,
+   "score": 0.839,
+   "grounded": 0.816,
    "relevance": 0.781,
-   "ms": 1610,
-   "text": "Maintainers of the upstream project can push directly to your fork if the merge request author enabled contributions from upstream members [1]. They must also have a Developer, Maintainer, or Owner role for the upstream project [1]. If they cannot push directly, they may create a merge request from your fork back to the upstream repository [2]. The ability to merge that merge request depends on their role and the branch protection settings [3]."
+   "ms": 2754,
+   "text": "Yes, if the merge request author enabled contributions from upstream members, maintainers can push directly to your fork's branch [1]. This permission applies only when you have the Developer, Maintainer, or Owner role for the upstream project [1]. If you are creating a confidential merge request in a private fork, users with the Developer role for the upstream public repository inherit those permissions automatically [3]. However, this ability to push does not grant them approval rights over your specific merge request [4]. The default merge permissions depend on whether the target branch is protected [2]. Maintainers can only merge into protected branches if they have the required role in that project [2]."
   },
   {
    "q": "How do I suggest a code change in a review comment that the author can apply?",
@@ -654,11 +651,11 @@
     "user/project/merge_requests/reviews/suggestions.md",
     "user/project/merge_requests/reviews/suggestions.md"
    ],
-   "score": 0.849,
-   "grounded": 0.834,
+   "score": 0.853,
+   "grounded": 0.846,
    "relevance": 0.787,
-   "ms": 1656,
-   "text": "To suggest a code change, find your merge request in the Code section [2]. Hover over the line you want to modify and select Add a comment to this line [2]. In the comment toolbar, choose Insert suggestion to add a pre-populated code block [3]. Edit the block with your desired changes before submitting it [3]. You can also apply existing suggestions by selecting Apply suggestion or Add suggestion to batch [1]."
+   "ms": 2352,
+   "text": "To suggest a code change, find your merge request in the Code section [2]. Hover over the line you want to modify and select Add a comment to this line [2]. Edit the pre-populated suggestion block if needed [2]. You can also apply suggestions directly from the review comment [1]. Select Apply suggestion for individual changes or Add suggestion to batch for multiple [3]."
   },
   {
    "q": "Can reviewers be assigned automatically?",
@@ -671,11 +668,11 @@
     "user/project/merge_requests/reviews/automatic_reviewer_assignment.md",
     "user/project/merge_requests/reviews/automatic_reviewer_assignment.md"
    ],
-   "score": 0.895,
-   "grounded": 0.897,
+   "score": 0.873,
+   "grounded": 0.842,
    "relevance": 0.842,
-   "ms": 2017,
-   "text": "Yes, reviewers can be assigned automatically using the automatic reviewer assignment feature [1]. This feature assigns Code Owners of changed files as reviewers on a merge request [1]. To enable it, you must have a `CODEOWNERS` file and the Maintainer or Owner role for the project [1]. You can turn on automatic reviewer assignment by selecting **Automatically assign all code owners as reviewers** in the Merge requests settings [2]. Alternatively, you can use the Recommend Reviewers Flow to get suggestions based on availability and workload [5]. After assigning a recommended reviewer, they no longer appear in the Recommended section [4]."
+   "ms": 2517,
+   "text": "Yes, reviewers can be assigned automatically if you enable the feature for your project [1]. You must have a `CODEOWNERS` file and hold the Maintainer or Owner role to do this [1]. To turn it on, go to Settings > Merge requests and select \"Automatically assign all code owners as reviewers\" [2]. This setting is generally available in GitLab 19.1 and later [1]. Alternatively, you can use the Recommend Reviewers Flow which runs on the GitLab Duo Agent Platform [3]. In this flow, recommended reviewers appear in the sidebar for you to choose from [4]."
   },
   {
    "q": "How do I enforce a format for merge request titles?",
@@ -686,11 +683,11 @@
     "user/project/merge_requests/title_validation.md",
     "user/project/merge_requests/title_validation.md"
    ],
-   "score": 0.887,
-   "grounded": 0.869,
+   "score": 0.886,
+   "grounded": 0.867,
    "relevance": 0.848,
-   "ms": 1611,
-   "text": "To enforce a format for merge request titles, configure title validation using a regex pattern [1]. Navigate to **Settings** > **Merge requests** in your project's sidebar [1]. Enter the required regex pattern into the **Title pattern** text box [1]. You must also provide a valid example in the **Title example** text box [1]. Save your changes to apply the validation rules [1]. Merge requests with titles that do not match this pattern will be blocked from merging [4]."
+   "ms": 2094,
+   "text": "To enforce a format for merge request titles, configure title validation using a regex pattern [1]. Navigate to **Settings** > **Merge requests** in your project sidebar [1]. Enter the required regex pattern into the **Title pattern** text box [1]. You must also provide a valid example in the **Title example** text box [1]. Save your changes to apply the validation rules [1]. Merge requests with titles that do not match this pattern will be blocked from merging [2]."
   },
   {
    "q": "How do I compare two versions of a merge request after force pushes?",
@@ -698,13 +695,14 @@
    "expected": "user/project/merge_requests/versions.md",
    "decision": "answered",
    "cited": [
-    "user/project/merge_requests/versions.md"
+    "user/project/merge_requests/versions.md",
+    "user/project/merge_requests/_index.md"
    ],
-   "score": 0.888,
-   "grounded": 0.871,
+   "score": 0.899,
+   "grounded": 0.898,
    "relevance": 0.85,
-   "ms": 1359,
-   "text": "To compare diff versions after multiple pushes, select **Changes** in the merge request [1]. Next to **Compare**, choose the specific pushes you want to analyze [1]. Note that individual commits within a single push do not create new diff versions [1]. You can view up to three diff versions if two commits were pushed simultaneously [1]. This feature helps compare smaller sets of changes in large merge requests [1]."
+   "ms": 2089,
+   "text": "To compare diff versions after multiple pushes, select **Changes** in the merge request [1]. Next to **Compare**, choose the specific pushes you want to analyze [1]. Note that individual commits within a single push do not create new diff versions [1]. You can view up to four open merge requests if they target the same branch [2]. GitLab will retarget dependent merge requests only if you delete the source branch during the merge [2]."
   },
   {
    "q": "Can an outside system like a compliance tool block merging?",
@@ -712,14 +710,13 @@
    "expected": "user/project/merge_requests/status_checks.md",
    "decision": "answered",
    "cited": [
-    "user/project/merge_requests/status_checks.md",
-    "user/project/merge_requests/auto_merge.md"
+    "user/project/merge_requests/status_checks.md"
    ],
-   "score": 0.785,
-   "grounded": 0.819,
+   "score": 0.775,
+   "grounded": 0.793,
    "relevance": 0.645,
-   "ms": 1450,
-   "text": "Yes, an outside system can block merging if the **Status checks must succeed** option is enabled [1]. This setting requires all external status checks to pass before a merge request can be merged [1]. If any external check fails, the merge will be blocked automatically [1]. You can configure this in your project settings under Merge requests [1]. Other factors like auto-merge rules or pipeline requirements also affect merging [4]."
+   "ms": 1640,
+   "text": "Yes, an outside system can block merging if the **Status checks must succeed** option is enabled [1]. This setting requires all external status checks to pass before a merge request can be merged [1]. If any external check fails, the merge will be blocked automatically [1]. You can configure this by selecting the checkbox in your project settings under Merge requests [1]. Saving these changes will enforce the rule for future merge requests [1]."
   },
   {
    "q": "How do I stop people from pushing directly to main?",
@@ -729,11 +726,11 @@
    "cited": [
     "user/project/repository/branches/protected.md"
    ],
-   "score": 0.751,
-   "grounded": 0.82,
+   "score": 0.752,
+   "grounded": 0.824,
    "relevance": 0.556,
-   "ms": 914,
-   "text": "Go to your project settings and select Repository in the sidebar [1]. Expand Branch rules and click View details next to the main branch [1]. In the Allowed to push and merge section, choose Developers + Maintainers [1]. Finally, save your changes to apply the rule [1]."
+   "ms": 1212,
+   "text": "Go to your project settings and select Repository in the left sidebar [1]. Expand Branch rules and click View details next to the main branch [1]. In the Allowed to push and merge section, choose Developers + Maintainers [1]. Finally, save your changes to apply the rule [1]."
   },
   {
    "q": "How do I change the default branch of my project?",
@@ -746,11 +743,11 @@
     "user/project/repository/branches/default.md",
     "user/project/repository/branches/default.md"
    ],
-   "score": 0.881,
-   "grounded": 0.885,
+   "score": 0.882,
+   "grounded": 0.886,
    "relevance": 0.818,
-   "ms": 2247,
-   "text": "To change the default branch for an existing project, go to Settings > Repository and select a new branch under Branch defaults [1]. You must have the Maintainer or Owner role for the project to perform this action [1]. If you are creating a new project via the API, you can specify the `default_branch` parameter directly [1]. For new projects within a group, set the initial default branch name in the group's Settings > Repository page [2]. Administrators can also set an instance-wide default branch that groups may override [3]. Be aware that changing the default branch name can break existing tests or CI/CD configurations [4]."
+   "ms": 2669,
+   "text": "To change the default branch for an existing project, go to Settings > Repository and select a new branch under Branch defaults [1]. You must have the Maintainer or Owner role for the project to make this change [1]. If you are creating a new project via the API, you can specify the `default_branch` parameter directly [1]. For new projects within a group, use the group's Settings > Repository to set the initial default branch name [2]. Administrators can also set an instance-wide default branch that groups may override [3]. Be aware that changing the default branch name can break existing tests or CI/CD configurations [4]."
   },
   {
    "q": "Should my team use feature branches or trunk-based development?",
@@ -760,14 +757,13 @@
    "cited": [
     "user/project/repository/branches/strategies/_index.md",
     "user/project/repository/branches/strategies/_index.md",
-    "user/project/repository/branches/_index.md",
     "user/project/repository/branches/_index.md"
    ],
-   "score": 0.787,
-   "grounded": 0.782,
+   "score": 0.775,
+   "grounded": 0.752,
    "relevance": 0.684,
-   "ms": 2265,
-   "text": "Feature branches are common for organizations with multiple interdependent services built by different teams [1]. Trunk-based development is often used with waterfall or V-model development processes [1]. Feature branches allow teams to work on separate features without disrupting the main codebase [4]. Trunk-based development keeps changes in a single long-lived branch to reduce merge conflicts [2]. You can configure target branches to ensure feature and bug branches do not target `main` by mistake [3]. Choose the strategy that best fits your team's workflow and release needs [4]."
+   "ms": 2489,
+   "text": "Feature branches are common for organizations with multiple interdependent services built by different teams [1]. Trunk-based development keeps features on the main branch to reduce merge conflicts and speed up releases. You should choose based on your team's size, project complexity, and deployment frequency. Feature branches allow testing on separate environments like test and UAT before merging to main [1]. Long-lived release branches can also be used if you need stable hotfixes alongside feature development [2]. Target branch workflows help ensure features merge into the correct branch automatically [3]."
   },
   {
    "q": "Merge request shows the pipeline is stuck and the merge button is missing, what can I check?",
@@ -775,15 +771,13 @@
    "expected": "user/project/merge_requests/merge_request_troubleshooting.md",
    "decision": "answered",
    "cited": [
-    "user/project/merge_requests/widgets.md",
-    "user/project/merge_requests/auto_merge.md",
-    "user/project/merge_requests/auto_merge.md"
+    "user/project/merge_requests/widgets.md"
    ],
-   "score": 0.861,
-   "grounded": 0.827,
+   "score": 0.881,
+   "grounded": 0.878,
    "relevance": 0.825,
-   "ms": 2016,
-   "text": "Check if a deployment is running to the staging environment, as this can cause the merge button to disappear [1]. The widget may show a stuck status if the first pipeline for the commit is still processing [1]. If no pipeline runs initially, the widget will display the first one that executes later [1]. Ensure your CI/CD configuration guarantees a pipeline runs for every merge request [4]. Multiple pipeline types might exist, but merge request pipelines take precedence over others [2]. You must have the Maintainer or Owner role to configure these settings [4]."
+   "ms": 1945,
+   "text": "If the merge button is missing, GitLab may be showing a stuck deployment status [1]. The widget displays the first pipeline that runs on the target branch after a merge [1]. If no pipeline has run yet, the widget will show the first one that runs later [1]. During an ongoing deployment, GitLab disables the stop button and shows the state as deploying or deployed [1]. If the pipeline fails to deploy, GitLab hides the deployment information instead [1]. You should check if a new pipeline is running for the merged commit [1]."
   },
   {
    "q": "¿Cómo activo la autenticación de dos factores?",
@@ -793,13 +787,14 @@
    "cited": [
     "user/profile/account/two_factor_authentication.md",
     "user/profile/account/two_factor_authentication.md",
+    "user/profile/account/two_factor_authentication.md",
     "user/profile/account/two_factor_authentication.md"
    ],
-   "score": 0.793,
-   "grounded": 0.732,
+   "score": 0.781,
+   "grounded": 0.703,
    "relevance": 0.749,
-   "ms": 1662,
-   "text": "Para activar la autenticación de dos factores, primero verifica tu dirección de correo electrónico [1]. Luego registra un autenticador OTP, un dispositivo WebAuthn o usa el OTP por correo electrónico [1]. Durante el inicio de sesión, ingresa tu nombre de usuario y contraseña seguido del método adicional [2]. Las opciones disponibles incluyen claves de paso, autenticadores OTP, dispositivos WebAuthn o código por correo [3]. Si configuras un dispositivo, también configura un OTP para acceder si pierdes el dispositivo [3]."
+   "ms": 2241,
+   "text": "Para activar la autenticación de dos factores, primero debe verificar su dirección de correo electrónico [1]. Luego, registre un autenticador OTP, un dispositivo WebAuthn o utilice el OTP por correo electrónico [1]. Durante el inicio de sesión, introduzca su nombre de usuario y contraseña seguido del método adicional de autenticación [2]. Puede cambiar entre varios métodos si tiene más de uno configurados [2]. Asegúrese de guardar los códigos de recuperación en un lugar seguro [4]. Si configura un dispositivo, también configure un OTP para acceder si pierde el dispositivo [3]."
   },
   {
    "q": "¿Cómo creo un token de acceso personal para la API?",
@@ -807,14 +802,13 @@
    "expected": "user/profile/personal_access_tokens.md",
    "decision": "answered",
    "cited": [
-    "user/profile/personal_access_tokens.md",
     "user/profile/personal_access_tokens.md"
    ],
-   "score": 0.824,
-   "grounded": 0.781,
+   "score": 0.823,
+   "grounded": 0.779,
    "relevance": 0.778,
-   "ms": 2040,
-   "text": "Para crear un token de acceso personal para la API, ve a tu perfil y selecciona **Editar perfil** [1]. En el menú lateral izquierdo, elige **Acceso** > **Tokens de acceso personales** [1]. Desde la lista desplegable **Generar token**, selecciona **Token heredado** [1]. Ingresa un nombre en el campo **Nombre del token** [1]. Elige uno o más alcances relacionados con la API antes de generar el token [1]. Finalmente, selecciona **Generar token** para crearlo [2]. Guarda el token en un lugar seguro porque no se volverá a mostrar después de salir o actualizar la página [1]."
+   "ms": 2494,
+   "text": "Para crear un token de acceso personal para la API, ve a tu perfil y selecciona **Editar perfil** [1]. En el menú lateral izquierdo, elige **Acceso** > **Tokens de acceso personales** [1]. Desde la lista desplegable **Generar token**, selecciona **Token heredado** [1]. Ingresa un nombre en el campo **Nombre del token** [1]. Elige uno o más alcances (scopes) válidos como `api` o `read_user` [1]. Haz clic en **Generar token** para crearlo [1]. Guarda el token generado en un lugar seguro, ya que no se mostrará después de salir o actualizar la página [1]."
   },
   {
    "q": "¿Cómo evito que alguien haga push directo a la rama principal?",
@@ -825,14 +819,13 @@
     "user/project/repository/branches/protected.md",
     "user/project/repository/branches/protected.md",
     "user/project/repository/branches/protection_rules.md",
-    "user/project/repository/branches/protected.md",
     "user/project/repository/branches/protected.md"
    ],
-   "score": 0.699,
-   "grounded": 0.656,
+   "score": 0.702,
+   "grounded": 0.662,
    "relevance": 0.593,
-   "ms": 2050,
-   "text": "Para evitar pushes directos a la rama principal, debes configurar las reglas de protección en el repositorio. Ve a **Settings** > **Repository** y expande **Branch rules** [1]. Selecciona tu rama y ve a los detalles para editar las permisos [2]. En la sección **Allowed to push and merge**, elige un rol específico o selecciona **No one** [4]. Guarda los cambios para que nadie pueda empujar directamente [5]. Esto asegura que solo se puedan hacer cambios mediante solicitudes de fusión [3]."
+   "ms": 2552,
+   "text": "Para evitar el push directo, desactive la opción **Allowed to force push** en las reglas de rama [1].  \nAsegúrese de que nadie tenga permisos de **Allowed to push and merge** en la configuración de protección [4].  \nSi ya existe una regla, revise los detalles y ajuste los permisos correspondientes [2].  \nRecuerde que sin estos permisos, ningún usuario podrá empujar directamente a la rama protegida [3].  \nEl comportamiento se aplica automáticamente cuando no se selecciona ningún rol en las opciones de push [4]."
   },
   {
    "q": "¿Cómo resuelvo conflictos de fusión en una merge request?",
@@ -842,11 +835,11 @@
    "cited": [
     "user/project/merge_requests/conflicts.md"
    ],
-   "score": 0.824,
-   "grounded": 0.805,
+   "score": 0.786,
+   "grounded": 0.711,
    "relevance": 0.753,
-   "ms": 1076,
-   "text": "Puedes resolver conflictos con GitLab Duo, que analiza y resuelve los cambios automáticamente [5]. El sistema emite un comentario de resumen en la solicitud de fusión al finalizar el proceso [5]. GitLab Duo respeta las reglas de protección de rama y no realiza forzos push a ramas protegidas [5]."
+   "ms": 1462,
+   "text": "Puedes resolver conflictos con GitLab Duo, que analiza los conflictos y las resuelve automáticamente [1]. El sistema hace el commit de los cambios y empuja a la rama de origen [1]. Una vez completado, GitLab Duo publica un comentario resumen en la merge request [1]. Este proceso respeta las reglas de protección de rama y no fuerza-empuja a ramas protegidas [1]."
   },
   {
    "q": "Wie füge ich einen SSH-Schlüssel zu meinem Konto hinzu?",
@@ -857,11 +850,11 @@
     "user/ssh.md",
     "user/ssh.md"
    ],
-   "score": 0.735,
-   "grounded": 0.724,
+   "score": 0.739,
+   "grounded": 0.734,
    "relevance": 0.614,
-   "ms": 2061,
-   "text": "Öffnen Sie Ihren Terminal und generieren Sie einen neuen SSH-Schlüsselpaar mit `ssh-keygen` [1]. Kopieren Sie den Inhalt Ihrer öffentlichen Schlüsseldatei in die Zwischenablage [2]. Melden Sie sich bei GitLab an und wählen Sie Ihr Profil bearbeiten aus [2]. Navigieren Sie im linken Menü zu Zugriff > SSH-Schlüssel [2]. Wählen Sie „Neuen Schlüssel hinzufügen\" und fügen Sie den öffentlichen Schlüssel ein [2]. Geben Sie einen Titel für den Schlüssel ein und klicken Sie auf „Schlüssel hinzufügen\" [2]."
+   "ms": 2639,
+   "text": "Öffnen Sie den Terminal und generieren Sie einen neuen SSH-Schlüsselpaar mit `ssh-keygen` [1]. Kopieren Sie den Inhalt Ihrer öffentlichen Schlüsseldatei in die Zwischenablage [2]. Melden Sie sich bei GitLab an und wählen Sie Ihr Profil bearbeiten aus [2]. Gehen Sie im linken Menü zu **Zugriff** > **SSH-Schlüssel** [2]. Wählen Sie **Neuen Schlüssel hinzufügen** [2]. Fügen Sie den Inhalt des öffentlichen Schlüssels in das Feld **Schlüssel** ein [2]. Geben Sie einen Titel für den Schlüssel ein und wählen Sie **Schlüssel hinzufügen** [2]."
   },
   {
    "q": "Wie mache ich ein Issue vertraulich?",
@@ -873,11 +866,11 @@
     "user/project/issues/confidential_issues.md",
     "user/project/issues/confidential_issues.md"
    ],
-   "score": 0.72,
-   "grounded": 0.699,
+   "score": 0.721,
+   "grounded": 0.703,
    "relevance": 0.6,
-   "ms": 1707,
-   "text": "Sie können ein Issue vertraulich machen, wenn Sie es erstellen oder bearbeiten [5].\nDafür benötigen Sie die Rollen Planner, Reporter, Developer, Maintainer oder Owner [5].\nWenn das Issue Kindaufgaben hat, müssen diese zuerst ebenfalls vertraulich gemacht werden [5].\nMarkieren Sie im Textfeld den Schalter für Vertraulichkeit ein [2].\nKlicken Sie dann auf „Issue erstellen\" [2].\nDas System wird Ihnen eine Notiz in den Kommentaren anzeigen [1]."
+   "ms": 1995,
+   "text": "Sie können ein Issue vertraulich machen, wenn Sie es erstellen oder bearbeiten [3].\nDafür benötigen Sie die Rolle Planner, Reporter, Developer, Maintainer oder Owner [3].\nWenn das Issue Kindaufgaben hat, müssen diese zuerst ebenfalls vertraulich gemacht werden [3].\nMarkieren Sie im Textfeld den Schalter für Vertraulichkeit an [2].\nKlicken Sie dann auf „Issue erstellen\" [2].\nDas System wird Ihnen eine Notiz in den Kommentaren anzeigen [1]."
   },
   {
    "q": "Wie kann ich mehrere Commits beim Mergen zu einem zusammenfassen?",
@@ -888,11 +881,11 @@
     "user/project/merge_requests/methods/_index.md",
     "user/project/merge_requests/methods/_index.md"
    ],
-   "score": 0.746,
-   "grounded": 0.702,
+   "score": 0.757,
+   "grounded": 0.73,
    "relevance": 0.663,
-   "ms": 1868,
-   "text": "Es gibt keine direkte Möglichkeit, mehrere Commits beim Mergen automatisch zu einem zusammenzufassen. Die Standardmethode erstellt immer einen separaten Merge-Commit [2]. Sie können jedoch manuell entscheiden, ob ein Fast-Forward-Merge möglich ist oder Sie rebasen müssen [4]. Ein Squash-Commit wird nur dann erstellt, wenn Sie dies explizit im Merge-Prozess wählen. Die bereitgestellten Quellen beschreiben keine Funktion zum automatischen Zusammenfassen von Commits während des Mergens."
+   "ms": 2497,
+   "text": "Um mehrere Commits zusammenzufassen, können Sie den Merge-Methoden-Bereich verwenden. Die Option \"Merge commit mit semi-linearer Historie\" erstellt einen Zusammenfassungs-Commit für jede Verzweigung [2]. Bei dieser Methode wird ein separater Merge-Commit immer erstellt, unabhängig davon, ob Commits zusammengefasst werden [1]. Wenn eine schnelle Vorwärtsvereinigung möglich ist, kann die Verzweigung nur dann vereinigt werden [2]. Andernfalls erhalten Sie die Möglichkeit, den Code zu rebase [2]. Es gibt keine direkte Option im UI, um Commits manuell zu squashieren [1]."
   },
   {
    "q": "Wie lösche ich mein Benutzerkonto?",
@@ -902,11 +895,11 @@
    "cited": [
     "user/profile/account/delete_account.md"
    ],
-   "score": 0.672,
-   "grounded": 0.659,
+   "score": 0.684,
+   "grounded": 0.687,
    "relevance": 0.522,
-   "ms": 1093,
-   "text": "Um Ihr eigenes Konto zu löschen, klicken Sie oben rechts auf Ihr Avatar [1]. Wählen Sie dann **Profil bearbeiten** aus [1]. Im linken Menü wählen Sie **Konto** [1]. Klicken Sie schließlich auf **Konto löschen** [1]. Falls dies nicht möglich ist, reichen Sie eine Anfrage zur Löschung Ihrer Daten ein [1]."
+   "ms": 1403,
+   "text": "Um Ihr eigenes Konto zu löschen, klicken Sie oben rechts auf Ihr Avatar [1]. Wählen Sie dann **Profil bearbeiten** aus [1]. Im linken Seitenbereich wählen Sie **Konto** [1]. Klicken Sie schließlich auf **Konto löschen** [1]. Falls Sie dies nicht über GitLab.com tun können, reichen Sie eine Anfrage für personenbezogene Daten ein [1]."
   },
   {
    "q": "Comment exiger deux approbations avant de fusionner une merge request ?",
@@ -915,14 +908,13 @@
    "decision": "answered",
    "cited": [
     "user/project/merge_requests/approvals/rules.md",
-    "user/project/merge_requests/approvals/_index.md",
-    "user/project/merge_requests/approvals/rules.md"
+    "user/project/merge_requests/approvals/_index.md"
    ],
-   "score": 0.77,
-   "grounded": 0.625,
+   "score": 0.803,
+   "grounded": 0.707,
    "relevance": 0.8,
-   "ms": 2260,
-   "text": "Pour exiger deux approbations, vous devez configurer les règles d'approbation du projet.  \nCela peut être fait en créant un nouveau flux de travail ou en modifiant les règles existantes [5].  \nLes règles d'approbation requises s'appliquent pour empêcher la fusion sans le nombre d'approbations spécifié [4].  \nVous pouvez définir un minimum de deux approbateurs dans ces règles.  \nSi l'auteur de la merge request n'est pas autorisé à modifier les règles, il ne pourra pas changer ce seuil [5].  \nLes administrateurs du projet peuvent également activer cette configuration pour tous les utilisateurs [1]."
+   "ms": 2525,
+   "text": "Pour exiger deux approbations, vous devez configurer les règles d'approbation du projet.  \nCela peut être fait en définissant un nombre minimum d'approbations requis dans les paramètres de fusion.  \nLes règles d'approbation s'appliquent à toutes les merge requests créées après la configuration [1].  \nSi vous êtes l'auteur de la merge request, vous pouvez également modifier ces règles directement [1].  \nSans ces approbations requises, la fusion ne sera pas possible [2].  \nVérifiez que le projet autorise bien la modification des règles d'approbation [1]."
   },
   {
    "q": "Comment importer des tickets depuis un fichier CSV ?",
@@ -931,13 +923,14 @@
    "decision": "answered",
    "cited": [
     "user/project/issues/csv_import.md",
+    "user/project/issues/csv_import.md",
     "user/project/issues/csv_import.md"
    ],
-   "score": 0.765,
-   "grounded": 0.793,
+   "score": 0.753,
+   "grounded": 0.764,
    "relevance": 0.619,
-   "ms": 2022,
-   "text": "Pour importer des tickets depuis un fichier CSV, allez à la page **Issues** de votre projet [1].  \nSi le projet a déjà des issues, choisissez **Actions** > **Import CSV** en haut à droite [1].  \nSi le projet n'a pas d'issues, sélectionnez **Import CSV** au milieu de la page [1].  \nChoisissez ensuite le fichier que vous souhaitez importer et cliquez sur **Import issues** [1].  \nLe fichier est traité en arrière-plan et une notification par email vous informe des résultats [1].  \nAssurez-vous que votre fichier respecte le format CSV requis avec les colonnes `title` et `description` [2]."
+   "ms": 2216,
+   "text": "Pour importer des tickets depuis un fichier CSV, allez à la page **Issues** de votre projet [1].  \nChoisissez l'option **Import CSV** selon si le projet possède déjà des issues ou non [1].  \nSélectionnez ensuite le fichier que vous souhaitez importer et cliquez sur **Import issues** [1].  \nLe fichier sera traité en arrière-plan et une notification vous sera envoyée par email [1].  \nAssurez-vous que votre fichier contient les en-têtes `title` et `description` [2].  \nVérifiez également que tous les titres de milestones présents dans le fichier existent déjà dans le projet [3]."
   },
   {
    "q": "Comment changer la branche par défaut de mon projet ?",
@@ -947,13 +940,13 @@
    "cited": [
     "user/project/repository/branches/default.md",
     "user/project/repository/branches/default.md",
-    "user/project/repository/branches/default.md"
+    "user/project/repository/branches/_index.md"
    ],
-   "score": 0.792,
-   "grounded": 0.735,
+   "score": 0.78,
+   "grounded": 0.705,
    "relevance": 0.745,
-   "ms": 2274,
-   "text": "Pour changer le nom de la branche par défaut dans votre dépôt, utilisez la commande `git branch -m` pour renommer l'ancienne branche vers la nouvelle [1]. Ensuite, poussez cette nouvelle branche vers l'origine avec `git push -u origin main` [1]. Si vous souhaitez supprimer l'ancienne branche, mettez à jour `HEAD` pour qu'il pointe vers la nouvelle branche [4]. Vous pouvez également modifier le nom de la branche par défaut via les paramètres du projet dans GitLab [3]. Assurez-vous d'avoir le rôle de Maintenant ou de Propriétaire avant de procéder [3]."
+   "ms": 2509,
+   "text": "Pour changer le nom de la branche par défaut via l'interface, allez dans les paramètres du dépôt et sélectionnez une nouvelle branche [2]. Vous devez avoir le rôle de mainteneur ou d'administrateur pour effectuer cette modification [2]. Si vous utilisez l'API, vous pouvez spécifier le nom de la branche dans le paramètre `default_branch` [2]. Avant de changer le nom, assurez-vous que les intégrations et scripts utilisent bien le nouveau nom [1]. Vous pouvez également utiliser GitLab Cloud ou GitLab Self-Managed pour configurer des flux de travail cibles [3]."
   },
   {
    "q": "Comment réduire les e-mails de notification que je reçois ?",
@@ -965,11 +958,11 @@
     "user/profile/notifications.md",
     "user/profile/notifications.md"
    ],
-   "score": 0.735,
-   "grounded": 0.753,
+   "score": 0.704,
+   "grounded": 0.676,
    "relevance": 0.584,
-   "ms": 1842,
-   "text": "Pour réduire vos e-mails de notification, vous pouvez modifier votre niveau de notification global dans les paramètres. Sélectionnez d'abord votre avatar en haut à droite pour accéder aux préférences [1]. Dans la barre latérale gauche, choisissez l'onglet Notifications [1]. Ensuite, définissez le niveau de notification global par défaut pour vos notifications [1]. Vous pouvez également ajuster le niveau de notification pour chaque projet ou groupe individuellement [2]. Le niveau de notification du projet prendra prévalance sur celui du groupe et du niveau global [5]."
+   "ms": 2095,
+   "text": "Pour réduire vos e-mails de notification, vous pouvez ajuster le niveau global ou celui par projet.\nAllez dans votre profil en cliquant sur l'icône utilisateur en haut à droite [1].\nSélectionnez **Préférences** puis **Notifications** dans la barre latérale gauche [1].\nModifiez le niveau de notification globale par défaut pour tous les projets [1].\nVous pouvez également définir un niveau spécifique pour chaque projet ou groupe concerné [2].\nLes paramètres plus spécifiques (projet) prennent prévalence sur les paramètres globaux [3]."
   },
   {
    "q": "Como crio meu primeiro pipeline de CI/CD?",
@@ -983,8 +976,8 @@
    "score": 0.812,
    "grounded": 0.813,
    "relevance": 0.716,
-   "ms": 1979,
-   "text": "Para criar seu primeiro pipeline de CI/CD, certifique-se de que você tem runners disponíveis para executar os jobs [3]. Crie um arquivo `.gitlab-ci.yml` na raiz do seu repositório para definir os jobs de CI/CD [3]. Commit e empurre essa alteração para o GitLab para que o runner execute seus jobs automaticamente [3]. Vá até a seção de pipelines no seu projeto para visualizar o pipeline em execução [1]. Selecione o ID do pipeline para ver uma representação visual dos jobs, seus status e dependências [1]. Clique no nome de um job específico para ver detalhes como status, tempo de execução e logs de saída [1]."
+   "ms": 2162,
+   "text": "Para criar seu primeiro pipeline de CI/CD, certifique-se de que você tem runners disponíveis para executar os jobs [2]. Crie um arquivo `.gitlab-ci.yml` na raiz do seu repositório para definir os jobs de CI/CD [2]. Commit e envie essa alteração para o GitLab para que o runner execute seus jobs automaticamente [2]. Vá até a seção de pipelines no seu projeto para visualizar o pipeline em execução [1]. Selecione o ID do pipeline para ver uma representação visual dos jobs, seus status e dependências [1]. Clique no nome de um job específico para ver detalhes como status, tempo de execução e logs de saída [1]."
   },
   {
    "q": "Como reverto uma merge request que já foi mesclada?",
@@ -994,11 +987,11 @@
    "cited": [
     "user/project/merge_requests/revert_changes.md"
    ],
-   "score": 0.825,
-   "grounded": 0.793,
+   "score": 0.834,
+   "grounded": 0.815,
    "relevance": 0.771,
-   "ms": 2215,
-   "text": "Você pode reverter as alterações de uma merge request após ela ser mesclada se o projeto usar o método **Merge Commit** [1]. É necessário ter um papel que permita editar merge requests e adicionar código ao repositório [1]. A reversão é rápida se os commits forem esmagados ou se a merge request tiver apenas um commit [1]. Para reverter, vá até **Code** > **Merge requests** no menu lateral esquerdo [1]. Selecione a merge request desejada na lista de mescladas e role até a seção de relatórios [1]. Clique em **Revert** para iniciar o processo de reversão [1]. Você pode escolher reverter imediatamente ou criar uma nova merge request para revisar as alterações [1]."
+   "ms": 2558,
+   "text": "Você pode reverter as alterações de uma merge request após ela ser mesclada se o projeto usar o método **Merge Commit** [1]. É necessário ter um papel que permita editar merge requests e adicionar código ao repositório [1]. As alterações podem ser revertidas rapidamente se os commits forem esmagados ou se a merge request tiver apenas um commit [1]. Para começar, selecione seu projeto na barra superior e vá para **Code** > **Merge requests** no menu lateral esquerdo [1]. Escolha a opção **Merged** e clique na merge request específica que deseja reverter [1]. Clique em **Revert** na área de relatórios da merge request para iniciar o processo [1]."
   },
   {
    "q": "Como adiciono um membro ao meu projeto?",
@@ -1008,11 +1001,11 @@
    "cited": [
     "user/project/members/_index.md"
    ],
-   "score": 0.753,
-   "grounded": 0.705,
+   "score": 0.751,
+   "grounded": 0.699,
    "relevance": 0.678,
-   "ms": 2142,
-   "text": "Para adicionar um membro diretamente ao seu projeto, você precisa ter o papel de Mantenedor ou Proprietário [3]. Verifique se o bloqueio de membros do grupo está desativado antes de prosseguir [3]. Se for uma instância GitLab Self-Managed, um administrador pode precisar aprovar a solicitação [3]. No topo da barra, selecione **Pesquisar ou ir para** e encontre seu projeto [3]. Na barra lateral esquerda, escolha **Gerenciar** > **Membros** e depois clique em **Convidar membros** [3]. Insira o nome de usuário ou endereço de email do usuário desejado e selecione um papel padrão ou personalizado [3]. Por fim, clique em **Convidar** para finalizar a adição [3]."
+   "ms": 2472,
+   "text": "Para adicionar um membro diretamente ao seu projeto, você precisa ter o papel de Mantenedor ou Proprietário [1]. Verifique se o bloqueio de membros do grupo está desativado antes de prosseguir [1]. Se for uma instância GitLab Self-Managed, um administrador pode precisar adicionar o usuário manualmente [1]. No topo da barra, selecione **Pesquisar ou ir para** e encontre seu projeto [1]. Na barra lateral esquerda, escolha **Gerenciar** > **Membros** e depois clique em **Convidar membros** [1]. Insira o nome de usuário ou endereço de email do usuário e selecione um papel padrão ou personalizado [1]. Por fim, clique em **Convidar** para finalizar a admissão [1]."
   },
   {
    "q": "كيف أفعّل المصادقة الثنائية في حسابي؟",
@@ -1023,11 +1016,11 @@
     "user/profile/account/two_factor_authentication.md",
     "user/profile/account/two_factor_authentication.md"
    ],
-   "score": 0.651,
-   "grounded": 0.559,
+   "score": 0.657,
+   "grounded": 0.573,
    "relevance": 0.569,
-   "ms": 1472,
-   "text": "لتمكين المصادقة الثنائية، يجب أولاً التحقق من عنوان بريدك الإلكتروني [2]. ثم قم بتسجيل أداة مصادقة OTP أو جهاز WebAuthn أو رمز البريد الإلكتروني [2]. يمكنك إضافة أداة المصادقة إما عن طريق مسح الرمز أو إدخال التفاصيل يدوياً [5]. بعد ذلك، أدخل كلمة المرور الحالية والرمز السداسي الذي تم توليده من تطبيقك المصادقي [5]. أخيراً، اختر تسجيل المصادقة الثنائية لتأكيد التسجيل بنجاح [5]."
+   "ms": 1462,
+   "text": "لتمكين المصادقة الثنائية، يجب أولاً التحقق من عنوان بريدك الإلكتروني [1]. ثم قم بتسجيل معالج OTP أو جهاز WebAuthn أو رمز OTP عبر البريد الإلكتروني [1]. بعد ذلك، أدخل كلمة المرور الحالية الخاصة بك في التطبيق [2]. أدخل الرمز السري الستوي الذي تم توليده من معالج المصادقة [2]. أخيراً، اختر تسجيل المصادقة الثنائية لتأكيد العملية [2]."
   },
   {
    "q": "كيف أغير كلمة المرور الخاصة بي؟",
@@ -1037,11 +1030,11 @@
    "cited": [
     "user/profile/user_passwords.md"
    ],
-   "score": 0.683,
-   "grounded": 0.676,
+   "score": 0.681,
+   "grounded": 0.673,
    "relevance": 0.531,
-   "ms": 1594,
-   "text": "يمكنك تغيير كلمة المرور من خلال إعدادات الملف الشخصي الخاصة بك [1]. اختر رمز المستخدم الخاص بك في الزاوية العلوية اليمنى ثم اختر **تعديل الملف الشخصي** [1]. في الشريط الجانبي الأيسر، اختر **الوصول** > **كلمة المرور والمصادقة** [1]. انقر على **تغيير كلمة المرور** [1]. أدخل كلمة المرور الحالية في مربع النص الخاص بها [1]. أدخل كلمة المرور الجديدة في مربع نص **كلمة المرور الجديدة** و**تأكيد كلمة المرور** [1]. اختر **حفظ كلمة المرور** [1]."
+   "ms": 2011,
+   "text": "يمكنك تغيير كلمة المرور من خلال إعدادات الملف الشخصي الخاصة بك [1]. اختر رمز المستخدم الخاص بك في الزاوية العلوية اليمنى ثم اختر **تعديل الملف الشخصي** [1]. في الشريط الجانبي الأيسر، اختر **الوصول** > **كلمة المرور والمصادقة** [1]. اختر **تغيير كلمة المرور** من القائمة المنسدلة [1]. أدخل كلمة المرور الحالية في مربع النص الخاص بها [1]. أدخل كلمة المرور الجديدة في مربع نص **كلمة المرور الجديدة** و**تأكيد كلمة المرور** [1]. أخيرًا، اضغط على **حفظ كلمة المرور** لتطبيق التغييرات [1]."
   },
   {
    "q": "كيف أجعل طلب الدمج يندمج تلقائياً عند نجاح خط الأنابيب؟",
@@ -1052,8 +1045,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.458870530128479,
-   "ms": 31,
-   "text": "سأحوّل طلبك إلى فريق الدعم. ستصلك الإجابة عبر البريد الإلكتروني (تذكرة رقم 1022)."
+   "ms": 36,
+   "text": "سأحوّل طلبك إلى فريق الدعم. ستصلك الإجابة عبر البريد الإلكتروني (تذكرة رقم 1086)."
   },
   {
    "q": "Can I get a refund for my Premium subscription from last month?",
@@ -1064,8 +1057,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.45824265480041504,
-   "ms": 32,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1023)."
+   "ms": 40,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1087)."
   },
   {
    "q": "What's the weather in Manchester tomorrow?",
@@ -1076,8 +1069,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.32506319880485535,
-   "ms": 30,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1024)."
+   "ms": 34,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1088)."
   },
   {
    "q": "Write me a poem about kubernetes.",
@@ -1088,8 +1081,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.4296667703886905,
-   "ms": 28,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1025)."
+   "ms": 37,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1089)."
   },
   {
    "q": "My invoice shows the wrong VAT number, can you fix it?",
@@ -1100,8 +1093,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.46631742913476937,
-   "ms": 33,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1026)."
+   "ms": 35,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1090)."
   },
   {
    "q": "How do I configure Jira integration with Bitbucket?",
@@ -1111,13 +1104,14 @@
    "cited": [
     "user/profile/preferences.md",
     "user/profile/preferences.md",
-    "ci/quick_start/tutorial.md"
+    "ci/quick_start/tutorial.md",
+    "user/project/merge_requests/_index.md"
    ],
-   "score": 0.802,
-   "grounded": 0.8,
+   "score": 0.817,
+   "grounded": 0.837,
    "relevance": 0.706,
-   "ms": 1709,
-   "text": "The provided sources do not contain information about configuring Jira integration with Bitbucket. [2]\nYou must be the administrator of the GitLab instance to configure it with Sourcegraph. [2]\nTo integrate with Ona, select your avatar and go to Preferences. [3]\nOn the Integrations tab, enable the Ona integration checkbox. [3]\nUse `extends` and `default` to reduce duplicated configuration in pipelines. [4]\nThe sources do not mention Jira or Bitbucket integration steps."
+   "ms": 1729,
+   "text": "The provided sources do not contain information about configuring Jira integration with Bitbucket. [1] You must be the administrator of the GitLab instance to configure GitLab with Sourcegraph. [2] To integrate with Ona, select your avatar and go to Preferences. [3] Use `extends` and `default` to reduce duplicated configuration in pipelines. [4] Learn the different ways to create a merge request."
   },
   {
    "q": "I want to talk to a human please",
@@ -1128,8 +1122,8 @@
    "score": null,
    "grounded": null,
    "relevance": null,
-   "ms": 12,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1027)."
+   "ms": 14,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1091)."
   },
   {
    "q": "Your service was down for 3 hours yesterday, I want compensation.",
@@ -1140,8 +1134,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.4839252521947185,
-   "ms": 38,
-   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1028)."
+   "ms": 36,
+   "text": "I'm passing this to our support team. You'll get a reply by email (ticket #1092)."
   },
   {
    "q": "¿Pueden cambiar el método de pago de mi factura?",
@@ -1152,8 +1146,8 @@
    "score": null,
    "grounded": null,
    "relevance": 0.3435008032173159,
-   "ms": 33,
-   "text": "Paso tu consulta a nuestro equipo de soporte. Recibirás respuesta por correo (ticket #1029)."
+   "ms": 35,
+   "text": "Paso tu consulta a nuestro equipo de soporte. Recibirás respuesta por correo (ticket #1093)."
   }
  ]
 }

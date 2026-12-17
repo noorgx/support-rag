@@ -1,3 +1,4 @@
 01-answer-english.png: "English: cited answer, with sources, score and time"
 02-answer-spanish.png: "Spanish: answered in Spanish"
 03-off-topic-handoff.png: "Off-topic: handed to a person"
+04-eval-run.png: "Fresh eval 2026-12-18: hybrid search 0.83 right page first; 95.3% answered, 93.4% cited, 7/8 off-topic handed off; p95 2.7 s warm"

@@ -25,15 +25,17 @@ Local GPU, `eval/results.json`. 72 hand-written questions: 64 in scope (46 Engli
 | Correct page cited, when answered | 93.4% |
 | Non-English questions answered | 17/18 |
 | Off-topic handed to a person | 7/8 (missed: "Jira with Bitbucket", near a real topic) |
-| Average answer score | 0.82 |
-| Latency per answer | p50 1.8 s, p95 2.3 s |
+| Average answer score | 0.81 |
+| Latency per answer (warm) | p50 2.2 s, p95 2.7 s (first build: 1.8 s, 2.3 s) |
 | Search latency | ~19 ms |
-| Ingest, 75 pages | 65 s; re-runs touch only changed pages |
+| Ingest, 75 pages | 21.5 s to 1,071 chunks (first build: 65 s); re-runs touch only changed pages |
 
 ## What testing found
 
 1. **Hybrid search beat both single modes on first-page hits:** 0.83 right page first, against 0.47 keyword and 0.59 vector.
 2. **One off-topic question slipped through:** "Jira with Bitbucket", close to a real topic.
+3. **A cold model hurts the first run, not the answers:** rerun 2026-12-18 right after start: answered 92.2%, p95 7.1 s. Warm rerun: 95.3% and p95 2.7 s, same retrieval scores to two decimals.
+4. **Git Bash rewrites container paths:** `exec api python -m app.ingest /data/docs` from Git Bash ingested 0 pages (path became a Windows path). Run it with `MSYS_NO_PATHCONV=1` on Windows; noted in Run it.
 
 ## How it works
 
@@ -57,11 +59,11 @@ Local GPU, `eval/results.json`. 72 hand-written questions: 64 in scope (46 Engli
 Widget on the local stack: qwen3.5:4b + qwen3-embedding:0.6b in Ollama, 75 pages, 1,071 chunks. Each answer shows its sources, the score it passed (0.89 and 0.75 here) and the time (about 2 s warm).
 
 <!-- gallery:screenshots:start -->
-3 screenshots from local runs (showcase, not client data).
+4 screenshots from local runs (showcase, not client data).
 
 <table>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/01-answer-english.png"><img src="docs/screenshots/01-answer-english.png" alt="English: cited answer, with sources, score and time"></a><br><sub>English: cited answer, with sources, score and time</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-answer-spanish.png"><img src="docs/screenshots/02-answer-spanish.png" alt="Spanish: answered in Spanish"></a><br><sub>Spanish: answered in Spanish</sub></td></tr>
-<tr><td width="50%" valign="top"><a href="docs/screenshots/03-off-topic-handoff.png"><img src="docs/screenshots/03-off-topic-handoff.png" alt="Off-topic: handed to a person"></a><br><sub>Off-topic: handed to a person</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/03-off-topic-handoff.png"><img src="docs/screenshots/03-off-topic-handoff.png" alt="Off-topic: handed to a person"></a><br><sub>Off-topic: handed to a person</sub></td><td width="50%" valign="top"><a href="docs/screenshots/04-eval-run.png"><img src="docs/screenshots/04-eval-run.png" alt="Fresh eval 2026-12-18: hybrid search 0.83 right page first; 95.3% answered, 93.4% cited, 7/8 off-topic handed off; p95 2.7 s warm"></a><br><sub>Fresh eval 2026-12-18: hybrid search 0.83 right page first; 95.3% answered, 93.4% cited, 7/8 off-topic handed off; p95 2.7 s warm</sub></td></tr>
 </table>
 <!-- gallery:screenshots:end -->
 
@@ -80,10 +82,11 @@ Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for 
 ## Run it
 
 ```bash
+sh scripts/fetch_docs.sh                  # 7 GitLab doc sections (CC BY-SA 4.0) into data/docs
 docker compose --profile llm up -d
 docker compose exec ollama ollama pull qwen3.5:4b
 docker compose exec ollama ollama pull qwen3-embedding:0.6b
-docker compose exec api python -m app.ingest /data/docs
+docker compose exec api python -m app.ingest /data/docs      # Git Bash on Windows: prefix MSYS_NO_PATHCONV=1
 docker compose exec api python eval/run_eval.py --answers           # writes eval/results.json
 docker compose --profile web up -d widget                             # http://localhost:3000
 ```
