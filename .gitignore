@@ -6,3 +6,4 @@ __pycache__/
 widget/node_modules/
 widget/.next/
 widget/next-env.d.ts
+.env
